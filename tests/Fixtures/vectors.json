@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "spec_revision": "0.9",
+  "profile_config": {
+    "default": "orders",
+    "profiles": {
+      "orders": {
+        "prefix": "ord",
+        "tag": 1,
+        "current": 1,
+        "versions": {
+          "1": {
+            "driver": "radix-f1"
+          },
+          "2": {
+            "driver": "sqids",
+            "min_length": 8,
+            "blocklist": []
+          }
+        }
+      },
+      "projects": {
+        "prefix": "prj",
+        "tag": 2,
+        "current": 1,
+        "versions": {
+          "1": {
+            "driver": "radix-f1"
+          }
+        }
+      },
+      "tickets": {
+        "current": 1,
+        "versions": {
+          "1": {
+            "driver": "serial-f1"
+          }
+        }
+      }
+    }
+  },
+  "radix": [
+    {
+      "n": "0",
+      "base32": "0",
+      "base58": "1",
+      "base62": "0"
+    },
+    {
+      "n": "1",
+      "base32": "1",
+      "base58": "2",
+      "base62": "1"
+    },
+    {
+      "n": "2",
+      "base32": "2",
+      "base58": "3",
+      "base62": "2"
+    },
+    {
+      "n": "42",
+      "base32": "1A",
+      "base58": "j",
+      "base62": "g"
+    },
+    {
+      "n": "43",
+      "base32": "1B",
+      "base58": "k",
+      "base62": "h"
+    },
+    {
+      "n": "44",
+      "base32": "1C",
+      "base58": "m",
+      "base62": "i"
+    },
+    {
+      "n": "1234",
+      "base32": "16J",
+      "base58": "NH",
+      "base62": "Ju"
+    },
+    {
+      "n": "1000000",
+      "base32": "YGJ0",
+      "base58": "68GP",
+      "base62": "4C92"
+    },
+    {
+      "n": "68719476735",
+      "base32": "1ZZZZZZZ",
+      "base58": "2ohWHHQ",
+      "base62": "1D0dv71"
+    },
+    {
+      "n": "68719476736",
+      "base32": "20000000",
+      "base58": "2ohWHHR",
+      "base62": "1D0dv72"
+    },
+    {
+      "n": "9007199254740991",
+      "base32": "7ZZZZZZZZZZ",
+      "base58": "2DLNrMSKug",
+      "base62": "fFgnDxSe7"
+    },
+    {
+      "n": "9007199254740992",
+      "base32": "80000000000",
+      "base58": "2DLNrMSKuh",
+      "base62": "fFgnDxSe8"
+    },
+    {
+      "n": "9007199254740993",
+      "base32": "80000000001",
+      "base58": "2DLNrMSKui",
+      "base62": "fFgnDxSe9"
+    },
+    {
+      "n": "9223372036854775807",
+      "base32": "7ZZZZZZZZZZZZ",
+      "base58": "NQm6nKp8qFC",
+      "base62": "AzL8n0Y58m7"
+    }
+  ],
+  "permutation": [
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "0",
+      "out": "6343197870461254577"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "1",
+      "out": "7838572167266821990"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "2",
+      "out": "7822250566406720579"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "42",
+      "out": "7026359774999955373"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "43",
+      "out": "5415325556756855510"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "44",
+      "out": "7380102000241574833"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "1234",
+      "out": "6701596425030915539"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "1000000",
+      "out": "8962995314513337935"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "68719476735",
+      "out": "5004719083900468278"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "68719476736",
+      "out": "7801447477966095751"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "9007199254740991",
+      "out": "825691340501340822"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "9007199254740992",
+      "out": "1610230384555671729"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "9007199254740993",
+      "out": "4532432173953262709"
+    },
+    {
+      "width": 63,
+      "scope": "ord.1",
+      "n": "9223372036854775807",
+      "out": "1467400034476708449"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "0",
+      "out": "3805080440"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "1",
+      "out": "59836497990"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "2",
+      "out": "17448181914"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "42",
+      "out": "5781808864"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "43",
+      "out": "18501856394"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "44",
+      "out": "20252721947"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "1234",
+      "out": "24287223755"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "1000000",
+      "out": "61688964047"
+    },
+    {
+      "width": 36,
+      "scope": "print.1",
+      "n": "68719476735",
+      "out": "49405514662"
+    }
+  ],
+  "public": [
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "1",
+      "code": "ord_1_0499L2k6jVn8zu"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "2",
+      "code": "ord_1_0499JpzPnTo3gh"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "42",
+      "code": "ord_1_0498N2nk5qABTh"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "43",
+      "code": "ord_1_0496S2FPF4xW0E"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "44",
+      "code": "ord_1_0498nAwcLBzSlt"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "1234",
+      "code": "ord_1_0497z3NjCBkG4R"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "1000000",
+      "code": "ord_1_049Ag6c2nRZA4t"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "68719476735",
+      "code": "ord_1_0495xhfK1jIbCQ"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "68719476736",
+      "code": "ord_1_0499IIi9l7lNFn"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "9007199254740991",
+      "code": "ord_1_049yzfr56HZ4Q"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "9007199254740992",
+      "code": "ord_1_0491uws4uIutA9"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "9007199254740993",
+      "code": "ord_1_0495OoaQ7xMHAb"
+    },
+    {
+      "profile": "orders",
+      "version": 1,
+      "id": "9223372036854775807",
+      "code": "ord_1_0491kOhsUtaeTh"
+    },
+    {
+      "profile": "projects",
+      "version": 1,
+      "id": "1",
+      "code": "prj_1_08H94waywLpJE4"
+    },
+    {
+      "profile": "projects",
+      "version": 1,
+      "id": "7",
+      "code": "prj_1_08H8p0LWgFH868"
+    },
+    {
+      "profile": "projects",
+      "version": 1,
+      "id": "42",
+      "code": "prj_1_08H2bLMhjrOiKi"
+    },
+    {
+      "profile": "projects",
+      "version": 1,
+      "id": "9223372036854775807",
+      "code": "prj_1_08HAMJFyFdId2U"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "1",
+      "code": "ord_2_ZqM7UA0b"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "2",
+      "code": "ord_2_JyazElOb"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "42",
+      "code": "ord_2_cYuiauwM"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "43",
+      "code": "ord_2_2hY65k9s"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "44",
+      "code": "ord_2_kQKVTNKD"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "1234",
+      "code": "ord_2_Td1EntDQ"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "1000000",
+      "code": "ord_2_JyazEbNkq"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "68719476735",
+      "code": "ord_2_ZqM7UAs4ITiq"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "68719476736",
+      "code": "ord_2_JyazELg1er38"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "9007199254740991",
+      "code": "ord_2_Td1EnrZNAyRgRP"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "9007199254740992",
+      "code": "ord_2_nWq3fBtLcGmbm2"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "9007199254740993",
+      "code": "ord_2_IxvSBfDSIKwiwY"
+    },
+    {
+      "profile": "orders",
+      "version": 2,
+      "id": "9223372036854775807",
+      "code": "ord_2_Td1Enb6JvNEGYAi4"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "1",
+      "code": "3QQ8-H026-F"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "2",
+      "code": "2G7Z-W84T-7"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "8",
+      "code": "23AK-F0ST-$"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "20",
+      "code": "2T4Y-P5RJ-U"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "36",
+      "code": "3GHG-FCT7-*"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "39",
+      "code": "3QRQ-V131-="
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "42",
+      "code": "25C9-YSQ0-H"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "43",
+      "code": "2H7C-QV4A-Z"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "44",
+      "code": "2JVJ-G0RV-H"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "110",
+      "code": "3X6P-T5FD-~"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "1234",
+      "code": "2PKT-37YB-*"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "1000000",
+      "code": "3SEF-5RYF-P"
+    },
+    {
+      "profile": "tickets",
+      "version": 1,
+      "id": "68719476735",
+      "code": "3E0C-RMX6-3"
+    }
+  ],
+  "invalid": [
+    {
+      "profile": "orders",
+      "code": "42",
+      "error": "MalformedCode"
+    },
+    {
+      "profile": "orders",
+      "code": "",
+      "error": "MalformedCode"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_1_0498N2nk5qABTh\n",
+      "error": "MalformedCode"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_01_0498N2nk5qABTh",
+      "error": "MalformedCode"
+    },
+    {
+      "profile": "orders",
+      "code": "prj_1_08H2bLMhjrOiKi",
+      "error": "WrongProfile"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_1_08H2bLMhjrOiKi",
+      "error": "WrongProfile"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_3_0498N2nk5qABTh",
+      "error": "UnsupportedVersion"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_1_0497YZudeuyucz",
+      "error": "OutOfRange"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_1_049AzL8n0Y58m8",
+      "error": "OutOfRange"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_1_04909L2k6jVn8zu",
+      "error": "NonCanonicalCode"
+    },
+    {
+      "profile": "orders",
+      "code": "ord_2_cYuiauwMA",
+      "error": "NonCanonicalCode"
+    },
+    {
+      "profile": "tickets",
+      "code": "25C9-YSQ0-0",
+      "error": "ChecksumMismatch"
+    },
+    {
+      "profile": "tickets",
+      "code": "25c9-ysq0-h",
+      "error": "MalformedCode"
+    },
+    {
+      "profile": "tickets",
+      "code": "25C9YSQ0H",
+      "error": "MalformedCode"
+    }
+  ]
+}

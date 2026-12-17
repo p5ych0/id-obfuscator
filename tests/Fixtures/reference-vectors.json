@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "spec_revision": "0.9",
+  "uuid_v8": [
+    {
+      "id": "1",
+      "value": null,
+      "tag": 1,
+      "flags": 0,
+      "uuid": "10101f75-1230-8397-b9ca-310000000000",
+      "base64url": "EBAfdRIwg5e5yjEAAAAAAA"
+    },
+    {
+      "id": "42",
+      "value": null,
+      "tag": 1,
+      "flags": 0,
+      "uuid": "1010185f-6430-8c93-acee-010000000000",
+      "base64url": "EBAYX2QwjJOs7gEAAAAAAA"
+    },
+    {
+      "id": "42",
+      "value": 0,
+      "tag": 1,
+      "flags": 0,
+      "uuid": "1018185f-6430-8c93-acee-010000000000",
+      "base64url": "EBgYX2QwjJOs7gEAAAAAAA"
+    },
+    {
+      "id": "42",
+      "value": -12,
+      "tag": 1,
+      "flags": 3,
+      "uuid": "1018185f-6430-8c93-acee-01fffffff403",
+      "base64url": "EBgYX2QwjJOs7gH____0Aw"
+    },
+    {
+      "id": "123456789",
+      "value": 47,
+      "tag": 12,
+      "flags": 3,
+      "uuid": "10c81030-c6bd-811f-a241-3a0000002f03",
+      "base64url": "EMgQMMa9gR-iQToAAAAvAw"
+    },
+    {
+      "id": "9223372036854775807",
+      "value": -2147483648,
+      "tag": 255,
+      "flags": 255,
+      "uuid": "1ff80bab-5f05-8379-98ed-0f80000000ff",
+      "base64url": "H_gLq18Fg3mY7Q-AAAAA_w"
+    },
+    {
+      "id": "9223372036854775807",
+      "value": 2147483647,
+      "tag": 255,
+      "flags": 255,
+      "uuid": "1ff80bab-5f05-8379-98ed-0f7fffffffff",
+      "base64url": "H_gLq18Fg3mY7Q9______w"
+    }
+  ]
+}

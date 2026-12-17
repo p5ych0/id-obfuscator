@@ -1,0 +1,26 @@
+name: Core package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+        math: [gmp, bcmath]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, dom, xml, xmlwriter, ${{ matrix.math }}, ${{ matrix.math == 'gmp' && ':bcmath' || ':gmp' }}
+          coverage: none
+      - run: composer update --no-interaction --prefer-dist
+      - run: composer validate --strict
+      - run: composer test
+      - run: composer analyse
+      - run: php -n tools/no-dependencies.php
+      - run: php -n tests/Fixtures/sqids-without-extensions.php
+      - run: composer benchmark

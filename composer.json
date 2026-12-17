@@ -1,0 +1,63 @@
+{
+    "name": "p5ych0/id-obfuscator",
+    "description": "Versioned public integer identifiers without database lookups",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kostiantyn Karnasevych",
+            "email": "constantine.karnacevych@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "php-64bit": "*"
+    },
+    "suggest": {
+        "sqids/sqids": "~0.5.0 for the optional Sqids driver",
+        "ext-mbstring": "Required by the Sqids bridge",
+        "ext-gmp": "Sqids arithmetic (GMP or BCMath required)",
+        "ext-bcmath": "Sqids arithmetic (GMP or BCMath required)"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.1",
+        "sqids/sqids": "~0.5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "P5ych0\\IdObfuscator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "P5ych0\\IdObfuscator\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "benchmark": "php tools/benchmark.php"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.1.x-dev"
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/*",
+            "/.*",
+            "!/composer.json",
+            "!/LICENSE",
+            "!/README.md",
+            "!/CHANGELOG.md",
+            "!/MIGRATION.md",
+            "!/src",
+            "!/docs"
+        ]
+    }
+}
