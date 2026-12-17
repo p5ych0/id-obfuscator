@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace P5ych0\IdObfuscator\Profile;
 
 use P5ych0\IdObfuscator\Contracts\DecodedId;
+use P5ych0\IdObfuscator\Contracts\BareVersionDriver;
 use P5ych0\IdObfuscator\Contracts\PublicIdCodec;
 use P5ych0\IdObfuscator\Contracts\VersionDriver;
 use P5ych0\IdObfuscator\Driver\SerialF1Driver;
@@ -57,8 +58,8 @@ final readonly class Profile implements PublicIdCodec
     public function decodeDetailed(string $encoded): DecodedId
     {
         if ($this->prefix === null) {
-            // A serial checksum is checked before deciding whether its slot exists.
-            $version = SerialF1Driver::readVersion($encoded);
+            // Bare formats have one fixed version; checksummed serials carry their slot.
+            $version = ($this->drivers[1] ?? null) instanceof BareVersionDriver ? 1 : SerialF1Driver::readVersion($encoded);
             $body = $encoded;
         } else {
             if (

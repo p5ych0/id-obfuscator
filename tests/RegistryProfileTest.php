@@ -132,6 +132,22 @@ final class RegistryProfileTest extends TestCase
         $profile->tryDecode('ord_1_abcdef');
     }
 
+    public function testAllConfigurationIsValidatedBeforeOptionalDependenciesAreLoaded(): void
+    {
+        $process = proc_open(
+            [PHP_BINARY, '-n', __DIR__ . '/Fixtures/registry-without-dependencies.php'],
+            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+        );
+        self::assertIsResource($process);
+        $stdout = stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        self::assertSame(0, proc_close($process), $stderr . $stdout);
+        self::assertSame("validation-before-dependencies\n", $stdout);
+    }
+
     #[DataProvider('invalidConfigurations')]
     public function testConfigurationFailsWithFieldPath(array $config, string $path): void
     {
@@ -144,6 +160,24 @@ final class RegistryProfileTest extends TestCase
     public static function invalidConfigurations(): iterable
     {
         yield 'empty' => [[], 'profiles'];
+        $config = self::config();
+        $config['profiles'] = 'orders';
+        yield 'scalar profiles' => [$config, 'profiles'];
+        $config = self::config();
+        $config['default'] = [];
+        yield 'nonstring default' => [$config, 'default'];
+        $config = self::config();
+        $config['profiles']['orders'] = false;
+        yield 'scalar profile' => [$config, 'profiles.orders'];
+        $config = self::config();
+        $config['profiles']['orders']['versions'] = 'radix-f1';
+        yield 'scalar versions' => [$config, 'profiles.orders.versions'];
+        $config = self::config();
+        $config['profiles']['orders']['versions'][1] = 'radix-f1';
+        yield 'scalar version options' => [$config, 'profiles.orders.versions.1'];
+        $config = self::config();
+        $config['profiles']['orders']['versions'][1]['driver'] = 1;
+        yield 'nonstring driver' => [$config, 'profiles.orders.versions.1.driver'];
         $config = self::config();
         $config['unexpected'] = true;
         yield 'unknown root field' => [$config, 'config.unexpected'];

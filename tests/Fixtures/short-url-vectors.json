@@ -1,0 +1,163 @@
+{
+    "format": "short-url",
+    "php_int_max": "9223372036854775807",
+    "configurations": [
+        {
+            "name": "original",
+            "alphabet": "CB1Aqayku37HspzE8olFgmxvjhdDw04962frcnbet5i",
+            "multiplier": "47",
+            "offset": "2341",
+            "maximum_id": "196241958230952626",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "vrc"
+                },
+                {
+                    "id": "2",
+                    "code": "Dt5"
+                },
+                {
+                    "id": "7",
+                    "code": "qvj"
+                },
+                {
+                    "id": "42",
+                    "code": "E09"
+                },
+                {
+                    "id": "43",
+                    "code": "Ffc"
+                },
+                {
+                    "id": "99",
+                    "code": "wlm"
+                },
+                {
+                    "id": "1000",
+                    "code": "gy6"
+                },
+                {
+                    "id": "4294967295",
+                    "code": "cda3EsC"
+                },
+                {
+                    "id": "9007199254740991",
+                    "code": "ntuBBA9Cpbz"
+                },
+                {
+                    "id": "9007199254740992",
+                    "code": "51pyyucalCF"
+                },
+                {
+                    "id": "9007199254740993",
+                    "code": "1uFssziHjyh"
+                },
+                {
+                    "id": "191642537334986",
+                    "code": "ic695ouf4q"
+                },
+                {
+                    "id": "212765935319097",
+                    "code": "bHx6d95xoc"
+                },
+                {
+                    "id": "196241958230952625",
+                    "code": "conlsry859Dc"
+                },
+                {
+                    "id": "196241958230952626",
+                    "code": "txivotHmAc65"
+                }
+            ]
+        },
+        {
+            "name": "binary",
+            "alphabet": "01",
+            "multiplier": "1",
+            "offset": "0",
+            "maximum_id": "9223372036854775807",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "1"
+                },
+                {
+                    "id": "2",
+                    "code": "01"
+                },
+                {
+                    "id": "3",
+                    "code": "10"
+                },
+                {
+                    "id": "7",
+                    "code": "101"
+                },
+                {
+                    "id": "42",
+                    "code": "011001"
+                },
+                {
+                    "id": "4611686018427387904",
+                    "code": "000000000000000000000000000000000000000000000000000000000000001"
+                },
+                {
+                    "id": "9223372036854775807",
+                    "code": "101010101010101010101010101010101010101010101010101010101010101"
+                }
+            ]
+        },
+        {
+            "name": "url_safe_64",
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "multiplier": "13",
+            "offset": "2000",
+            "maximum_id": "709490156681136446",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "d8"
+                },
+                {
+                    "id": "42",
+                    "code": "yZ"
+                },
+                {
+                    "id": "9007199254740993",
+                    "code": "d8888888ci"
+                },
+                {
+                    "id": "709490156681136446",
+                    "code": "210zyxwvut0"
+                }
+            ]
+        },
+        {
+            "name": "offset_edge",
+            "alphabet": "0123456789",
+            "multiplier": "1",
+            "offset": "9223372036854775806",
+            "maximum_id": "1",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "7750748317002925798"
+                }
+            ]
+        },
+        {
+            "name": "multiplier_edge",
+            "alphabet": "0123456789",
+            "multiplier": "9223372036854775807",
+            "offset": "0",
+            "maximum_id": "1",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "7750748317002925798"
+                }
+            ]
+        }
+    ]
+}

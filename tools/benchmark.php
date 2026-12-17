@@ -10,12 +10,13 @@ use P5ych0\IdObfuscator\Registry;
 require __DIR__.'/../vendor/autoload.php';
 
 $config = json_decode(file_get_contents(__DIR__.'/../tests/Fixtures/vectors.json'), true, flags: JSON_THROW_ON_ERROR)['profile_config'];
+$config['profiles']['printed'] = ['current' => 1, 'versions' => [1 => ['driver' => 'serial-a3d7']]];
 $values = [];
 for ($index = 1; $index <= 10000; ++$index) {
     $values[] = $index * 65537;
 }
 $results = [];
-foreach ([['orders', 1], ['orders', 2], ['tickets', 1]] as [$profile, $version]) {
+foreach ([['orders', 1], ['orders', 2], ['tickets', 1], ['printed', 1]] as [$profile, $version]) {
     $config['profiles'][$profile]['current'] = $version;
     $codec = Registry::fromArray($config)->profile($profile);
     memory_reset_peak_usage();

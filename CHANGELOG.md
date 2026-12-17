@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0-rc.2
+
+- Restore compact `short-url` codes with explicit alphabet, multiplier and offset,
+  exact integer arithmetic, canonical parsing and parameter-dependent limits.
+- Add `serial-feistel` with configurable key, mask and letter/numeric mode.
+- Share the strict three-letter/seven-digit formatter between printed drivers.
+- Document practical format choices, exact outputs and unmarked-format migration.
+
+- Add `serial-a3d7`: exactly three uppercase Latin letters, a space and seven digits.
+- Use the complete 175760000000-number domain with a reversible integer permutation.
+- Reject out-of-range IDs and noncanonical input; expose the exact limit in diagnostics.
+- Keep the published URL, Crockford and structured-reference formats unchanged.
+- Separate registry validation and profile construction into focused internal helpers.
+
 ## 1.1.0 - Unreleased
 
 - Add the readonly Reference value object and ReferenceCodec contract.
