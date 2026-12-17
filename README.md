@@ -88,19 +88,18 @@ guess their decoder from appearance.
 Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
 reference codecs need no third-party runtime package or optional extension.
 
-Install the **1.1.0-rc.2 prerelease** directly from its public GitHub repository
-while Packagist registration is pending:
+Install the **1.1.0-rc.2 prerelease** from Packagist:
 
 ```sh
-composer config repositories.id-obfuscator vcs https://github.com/p5ych0/id-obfuscator.git
 composer require p5ych0/id-obfuscator:1.1.0-rc.2
 ```
 
 The new `short-url`, `serial-a3d7` and `serial-feistel` drivers require RC2 or
-later; `1.1.0-rc.1` does not include them. The repository setting above belongs
-to the consuming application, not the library manifest. Once a stable release
-is indexed on Packagist, ordinary `composer require p5ych0/id-obfuscator:^1.1`
-needs no VCS override. The package manifest contains no private repository path,
+later; `1.1.0-rc.1` does not include them. No custom repository is required.
+The explicit candidate version allows this prerelease without lowering the
+application's minimum stability. After a stable release is published, use
+`composer require p5ych0/id-obfuscator:^1.1` instead.
+The package manifest contains no private repository path,
 forced development stability or hardcoded release version.
 
 ## Quick start
