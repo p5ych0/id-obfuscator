@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-18
+
+- Publish the first stable release, preserving canonical outputs from all candidates.
+- Reject Sqids input with no canonical blocklist-compatible encoding as an invalid
+  code; keep generation failures explicit and nullable readers predictable.
+- Reject blocklists that cannot compile and fail safely on runtime PCRE errors.
+- Re-audit format inverses, canonical parsing, BIGINT bounds and frozen vectors;
+  update the measured test and coverage results.
+
+
 ## 1.1.0-rc.3
 
 - Document compact-code uniqueness, accepted typing mistakes and wrong-configuration
@@ -30,7 +40,7 @@
 - Keep the published URL, Crockford and structured-reference formats unchanged.
 - Separate registry validation and profile construction into focused internal helpers.
 
-## 1.1.0 - Unreleased
+## Initial structured-reference and utility development
 
 - Add the readonly Reference value object and ReferenceCodec contract.
 - Add exact UUIDv8 and Base64URL codecs with the shared 122-bit payload.
@@ -39,7 +49,7 @@
 - Add frozen reference vectors and independent boundary/negative/property checks.
 - Preserve all 1.0 formats; no additional runtime dependency or legacy compatibility.
 
-## 1.0.0 - Unreleased
+## Initial core and adapter development
 
 - Independent contracts, typed errors, immutable profiles and atomic registry.
 - Exact Base32/Base58/Base62, 36/63-bit F1, versioned radix and optional Sqids URLs.

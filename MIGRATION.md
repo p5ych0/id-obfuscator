@@ -1,5 +1,14 @@
 # Format migration and rollback
 
+## From RC3 to stable 1.1.0
+
+Canonical codes and configuration fields remain unchanged. The stable adapter
+requires the stable core and no longer needs a prerelease stability exception.
+Sqids readers reject a code with no canonical encoding as `NonCanonicalCode`;
+writers still report `EncodingFailure`. Invalid or unexecutable blocklist patterns
+are never treated as an empty filter.
+
+
 For versioned `radix-f1`, `sqids` and `serial-f1` profiles:
 
 1. Add the new version and its dependencies to every reader while keeping the

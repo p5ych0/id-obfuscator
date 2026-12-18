@@ -1,7 +1,7 @@
 # ID Obfuscator
 
 [![Tests](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml/badge.svg)](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml)
-[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.45%25-brightgreen)](#tests-and-coverage)
+[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.72%25-brightgreen)](#tests-and-coverage)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -89,22 +89,16 @@ guess their decoder from appearance.
 Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
 reference codecs need no third-party runtime package or optional extension.
 
-Install the **1.1.0-rc.3 prerelease** from Packagist:
+Install the **1.1 stable release** from Packagist:
 
 ```sh
-composer require p5ych0/id-obfuscator:1.1.0-rc.3
+composer require p5ych0/id-obfuscator:^1.1
 ```
 
-The new `short-url`, `serial-a3d7` and `serial-feistel` drivers require RC2 or
-later; `1.1.0-rc.1` does not include them. No custom repository is required.
-The explicit candidate version allows this prerelease without lowering the
-application's minimum stability. After a stable release is published, use
-`composer require p5ych0/id-obfuscator:^1.1` instead.
-The package manifest contains no private repository path,
-forced development stability or hardcoded release version.
-
-Configurable Feistel widths require RC3 or later. RC2 supports only the default
-three letters and seven digits; its existing outputs are unchanged.
+No custom repository or prerelease stability setting is required. The package
+manifest contains no private repository path or hardcoded release version.
+All formats below, including configurable Feistel widths, are included in 1.1.0.
+Existing canonical RC1/RC2/RC3 outputs are preserved.
 
 ## Quick start
 
@@ -264,7 +258,7 @@ shrinks a configured domain to make a number fit.
 
 ### Choose two or three letters and six or seven digits
 
-Custom widths require RC3 or later; RC2 keeps the default layout.
+All four layouts are included in 1.1.0. RC2 used only the default layout.
 The table uses key `0xDC1FA093` and the largest supported mask that fits each
 layout. Smaller valid masks reduce the allowed ID range.
 
@@ -484,6 +478,16 @@ changes the reference; keep it fixed for permanent resource identifiers.
 References do not use `Registry` profiles and do not select models. The
 [wire-format contract](docs/REFERENCE-FORMAT.md) describes fields and rejection rules.
 
+### Sqids blocklist limits
+
+A blocklist can prevent Sqids from generating a code for some otherwise supported
+integers. Keep it unchanged after issuing codes. Generation reports
+`EncodingFailure` when every candidate is blocked or pattern matching fails;
+reading a code that cannot be reproduced canonically reports `NonCanonicalCode`,
+so profile `tryDecode()` returns `null`. A blocklist that exceeds PCRE compilation
+limits is rejected during construction as `InvalidConfiguration`. Filtering is
+never silently disabled by a pattern failure.
+
 ## Handling invalid input
 
 ```php
@@ -538,20 +542,21 @@ without adding private paths to published manifests.
 Source fixtures are self-contained. Tests cover fixed vectors, exact BIGINT
 arithmetic, 100,000 seeded F1 samples per width, all checksum symbols, version
 rollbacks and malformed references. The local verification below covers this
-RC3 source. Production application behavior requires its own integration checks.
+1.1.0 source. Production application behavior requires its own integration checks.
 
 ### Tests and coverage
 
-Recorded on **2026-12-18**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
+Recorded for **1.1.0** on **2026-12-18**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
 
 | Metric | Result |
 |---|---|
-| PHPUnit tests | 875 passing |
-| Assertions | 5,122,915 |
-| Line coverage | 92.45% (686/742) |
+| PHPUnit tests | 884 passing |
+| Assertions | 5,122,930 |
+| Line coverage | 92.72% (700/755) |
 | Coverage scope | All 54 PHP source files in `src/`; no vendor or test files |
 
-These measurements include the RC3 width and compact-decoder audit tests.
+These measurements include the stable-release audit, independent collision and
+integer-boundary checks, and Sqids blocklist failure regressions.
 The coverage badge records this measured source snapshot; the Tests badge shows
 live public CI status for the repository's current revision.
 PCOV measures line coverage, not branch or path coverage.

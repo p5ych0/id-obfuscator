@@ -75,11 +75,25 @@ final readonly class SqidsSequenceCodec implements SequenceCodec
     public function decode(string $encoded): array
     {
         $values = $this->decodeValues($encoded);
-        if ($this->encode(...$values) !== $encoded) {
-            throw new NonCanonicalCode('Non-canonical Sqids sequence.');
-        }
+        $this->assertCanonical($encoded, $values);
 
         return $values;
+    }
+
+    /**
+     * @internal Shared by readers after their field and profile checks.
+     * @param list<int> $values
+     */
+    public function assertCanonical(string $encoded, array $values): void
+    {
+        try {
+            $canonical = $this->encode(...$values);
+        } catch (EncodingFailure $error) {
+            throw new NonCanonicalCode('No canonical Sqids code exists for the decoded values.', 0, $error);
+        }
+        if ($canonical !== $encoded) {
+            throw new NonCanonicalCode('Non-canonical Sqids sequence.');
+        }
     }
 
     /**

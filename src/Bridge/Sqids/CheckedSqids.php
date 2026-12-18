@@ -4,13 +4,38 @@ declare(strict_types=1);
 
 namespace P5ych0\IdObfuscator\Bridge\Sqids;
 
+use P5ych0\IdObfuscator\Exception\EncodingFailure;
+use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
 use P5ych0\IdObfuscator\Exception\MalformedCode;
 use P5ych0\IdObfuscator\Exception\OutOfRange;
 use Sqids\Sqids;
 
-/** @internal Prevent either math backend from truncating oversized decoded integers. */
+/** @internal Enforce integer bounds and reject failures in blocklist matching. */
 final class CheckedSqids extends Sqids
 {
+    protected function buildBlocklistRegex(): ?string
+    {
+        $pattern = parent::buildBlocklistRegex();
+        if ($pattern !== null && @preg_match($pattern, '') === false) {
+            throw new InvalidConfiguration('sqids.blocklist: the generated pattern exceeds PCRE limits.');
+        }
+
+        return $pattern;
+    }
+
+    protected function isBlockedId(string $id): bool
+    {
+        if ($this->blocklistRegex === null) {
+            return false;
+        }
+        $match = @preg_match($this->blocklistRegex, $id);
+        if ($match === false) {
+            throw new EncodingFailure('Sqids blocklist matching failed.');
+        }
+
+        return $match === 1;
+    }
+
     protected function toNumber(string $id, string $alphabet): int
     {
         $value = 0;

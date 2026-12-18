@@ -10,7 +10,6 @@ use P5ych0\IdObfuscator\Exception\InvalidCode;
 use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
 use P5ych0\IdObfuscator\Exception\InvalidValue;
 use P5ych0\IdObfuscator\Exception\MalformedCode;
-use P5ych0\IdObfuscator\Exception\NonCanonicalCode;
 use P5ych0\IdObfuscator\Exception\OutOfRange;
 use P5ych0\IdObfuscator\Exception\WrongProfile;
 
@@ -55,9 +54,7 @@ final readonly class SqidsDriver implements VersionDriver
         if ($value < 1) {
             throw new OutOfRange('Decoded ID must be positive.');
         }
-        if ($this->encode($value) !== $encoded) {
-            throw new NonCanonicalCode('Non-canonical Sqids body.');
-        }
+        $this->codec->assertCanonical($encoded, $values);
 
         return $value;
     }
