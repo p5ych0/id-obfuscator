@@ -1,6 +1,7 @@
 {
     "name": "p5ych0/id-obfuscator",
-    "description": "Versioned public integer identifiers without database lookups",
+    "description": "Reversible ID obfuscation for PHP without database lookups. Turn integer keys into short public IDs, versioned URL codes or serial numbers.",
+    "keywords": ["id-obfuscation", "obfuscation", "public-id", "short-ids", "obfuscate", "base62", "sqids", "feistel", "serial-number", "checksum", "uuidv8"],
     "type": "library",
     "license": "MIT",
     "authors": [

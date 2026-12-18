@@ -62,23 +62,7 @@ final readonly class ReferencePayload
 
     public function decode(string $encoded): Reference
     {
-        if (strlen($encoded) !== 16) {
-            throw new MalformedCode('Reference payload must contain sixteen bytes.');
-        }
-        $wire = '';
-        for ($offset = 0; $offset < 16; ++$offset) {
-            $wire .= self::bits(ord($encoded[$offset]), 8);
-        }
-        if (substr($wire, 48, 4) !== '1000' || substr($wire, 64, 2) !== '10') {
-            throw new MalformedCode('Reference requires UUID version 8 and the RFC variant.');
-        }
-        $payload = substr($wire, 0, 48) . substr($wire, 52, 12) . substr($wire, 66);
-        if (substr($payload, 0, 4) !== '0001') {
-            throw new UnsupportedVersion('Unsupported reference structure version.');
-        }
-        if (substr($payload, 13, 5) !== '00000') {
-            throw new MalformedCode('Reference reserved bits must be zero.');
-        }
+        $payload = $this->unpackPayload($encoded);
         $tag = self::integer(substr($payload, 4, 8));
         if ($tag === 0 || $payload[18] !== '0') {
             throw new OutOfRange('Reference tag or ID field is outside its range.');
@@ -103,6 +87,29 @@ final readonly class ReferencePayload
             value: $payload[12] === '0' ? null : $value,
             flags: self::integer(substr($payload, 114, 8)),
         );
+    }
+
+    private function unpackPayload(string $encoded): string
+    {
+        if (strlen($encoded) !== 16) {
+            throw new MalformedCode('Reference payload must contain sixteen bytes.');
+        }
+        $wire = '';
+        for ($offset = 0; $offset < 16; ++$offset) {
+            $wire .= self::bits(ord($encoded[$offset]), 8);
+        }
+        if (substr($wire, 48, 4) !== '1000' || substr($wire, 64, 2) !== '10') {
+            throw new MalformedCode('Reference requires UUID version 8 and the RFC variant.');
+        }
+        $payload = substr($wire, 0, 48) . substr($wire, 52, 12) . substr($wire, 66);
+        if (substr($payload, 0, 4) !== '0001') {
+            throw new UnsupportedVersion('Unsupported reference structure version.');
+        }
+        if (substr($payload, 13, 5) !== '00000') {
+            throw new MalformedCode('Reference reserved bits must be zero.');
+        }
+
+        return $payload;
     }
 
     private static function bits(int $value, int $width): string

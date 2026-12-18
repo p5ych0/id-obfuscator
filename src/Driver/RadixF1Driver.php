@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace P5ych0\IdObfuscator\Driver;
 
-use P5ych0\IdObfuscator\Contracts\VersionDriver;
+use P5ych0\IdObfuscator\Contracts\CanonicalBodyDriver;
 use P5ych0\IdObfuscator\Exception\InvalidCode;
 use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
 use P5ych0\IdObfuscator\Exception\InvalidValue;
@@ -16,7 +16,7 @@ use P5ych0\IdObfuscator\Permutation\FeistelPermutation;
 use P5ych0\IdObfuscator\Radix\RadixCodec;
 
 /** @internal Construct version drivers through Registry. */
-final readonly class RadixF1Driver implements VersionDriver
+final readonly class RadixF1Driver implements CanonicalBodyDriver
 {
     private RadixCodec $radix;
     private FeistelPermutation $permutation;

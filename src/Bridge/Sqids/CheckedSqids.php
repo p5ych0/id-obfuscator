@@ -30,7 +30,8 @@ final class CheckedSqids extends Sqids
         }
         $match = @preg_match($this->blocklistRegex, $id);
         if ($match === false) {
-            throw new EncodingFailure('Sqids blocklist matching failed.');
+            $cause = new BlocklistMatchFailure('PCRE matching failed.', preg_last_error());
+            throw new EncodingFailure('Sqids blocklist matching failed.', 0, $cause);
         }
 
         return $match === 1;

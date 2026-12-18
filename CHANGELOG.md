@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-12-18
+
+- Clarify numeric-looking compact links, installation and migration. Update Composer metadata.
+- Include the check alphabet, layout, checksum and embedded slot in `serial-f1` diagnostics.
+- Preserve the PCRE runtime error as a typed cause of Sqids encoding failures.
+- Avoid duplicate canonical re-encoding for `radix-f1`, `serial-f1` and Sqids.
+  Preserve the full compact and configurable Feistel checks.
+- Separate URL envelope parsing and reference payload checks from ID restoration.
+- Measure median round-trip timings, including both configurable Feistel output modes.
+
 ## 1.1.0 - 2026-12-18
 
 - Publish the first stable release, preserving canonical outputs from all candidates.

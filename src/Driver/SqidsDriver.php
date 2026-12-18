@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace P5ych0\IdObfuscator\Driver;
 
 use P5ych0\IdObfuscator\Bridge\Sqids\SqidsSequenceCodec;
-use P5ych0\IdObfuscator\Contracts\VersionDriver;
+use P5ych0\IdObfuscator\Contracts\CanonicalBodyDriver;
 use P5ych0\IdObfuscator\Exception\InvalidCode;
 use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
 use P5ych0\IdObfuscator\Exception\InvalidValue;
@@ -14,7 +14,7 @@ use P5ych0\IdObfuscator\Exception\OutOfRange;
 use P5ych0\IdObfuscator\Exception\WrongProfile;
 
 /** @internal Construct version drivers through Registry. */
-final readonly class SqidsDriver implements VersionDriver
+final readonly class SqidsDriver implements CanonicalBodyDriver
 {
     private SqidsSequenceCodec $codec;
 

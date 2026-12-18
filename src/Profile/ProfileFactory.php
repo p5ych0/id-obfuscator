@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace P5ych0\IdObfuscator\Profile;
 
 use LogicException;
+use P5ych0\IdObfuscator\Checksum\CrockfordChecksum;
 use P5ych0\IdObfuscator\Configuration\RegistryValidator;
 use P5ych0\IdObfuscator\Contracts\PublicIdCodec;
 use P5ych0\IdObfuscator\Contracts\VersionDriver;
@@ -14,6 +15,7 @@ use P5ych0\IdObfuscator\Driver\RadixF1Driver;
 use P5ych0\IdObfuscator\Driver\SerialF1Driver;
 use P5ych0\IdObfuscator\Driver\ShortUrlDriver;
 use P5ych0\IdObfuscator\Driver\SqidsDriver;
+use P5ych0\IdObfuscator\Radix\Alphabet;
 
 /**
  * @internal Builds profiles only from completely validated definitions.
@@ -98,13 +100,19 @@ final class ProfileFactory
             'alphabet' => match ($name) {
                 'radix-f1' => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
                 'sqids' => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-                'serial-f1' => '0123456789ABCDEFGHJKMNPQRSTVWXYZ',
+                'serial-f1' => Alphabet::BASE32,
                 'serial-a3d7' => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
                 'short-url' => $options['alphabet'],
                 'serial-feistel' => $options['letters'] ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' : '0123456789',
             },
             'dependencies' => $name === 'sqids' ? ['sqids/sqids:~0.5.0', 'ext-mbstring', 'ext-gmp or ext-bcmath'] : [],
         ] + match ($name) {
+            'serial-f1' => [
+                'check_alphabet' => CrockfordChecksum::ALPHABET,
+                'checksum' => true,
+                'embedded_version' => true,
+                'format' => 'XXXX-XXXX-C',
+            ],
             'serial-a3d7' => ['format' => 'AAA 9999999', 'embedded_version' => false, 'checksum' => false],
             'serial-feistel' => [
                 'format' => $options['letters']

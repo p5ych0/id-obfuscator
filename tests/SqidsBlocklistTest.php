@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace P5ych0\IdObfuscator\Tests;
 
+use InvalidArgumentException;
+use P5ych0\IdObfuscator\Bridge\Sqids\BlocklistMatchFailure;
 use P5ych0\IdObfuscator\Bridge\Sqids\SqidsSequenceCodec;
 use P5ych0\IdObfuscator\Exception\EncodingFailure;
 use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
@@ -55,8 +57,13 @@ final class SqidsBlocklistTest extends TestCase
         $code = 'ord_2_' . $blocked[0];
         self::assertNull($profile->tryDecode($code));
         self::assertFalse($profile->isValid($code));
-        $this->expectException(NonCanonicalCode::class);
-        $profile->decode($code);
+        try {
+            $profile->decode($code);
+            self::fail('Exhausted blocklist accepted.');
+        } catch (NonCanonicalCode $error) {
+            self::assertInstanceOf(EncodingFailure::class, $error->getPrevious());
+            self::assertInstanceOf(InvalidArgumentException::class, $error->getPrevious()->getPrevious());
+        }
     }
 
     public function testGenerationStillReportsExhaustedBlocklist(): void
@@ -84,6 +91,43 @@ final class SqidsBlocklistTest extends TestCase
         } finally {
             ini_set('pcre.backtrack_limit', $previous);
             ini_set('pcre.jit', $previousJit);
+        }
+    }
+
+    public function testMatchFailurePreservesItsCauseOnCanonicalRead(): void
+    {
+        $jit = ini_set('pcre.jit', '0');
+        $limit = ini_get('pcre.backtrack_limit');
+        try {
+            // The alternatives share a prefix with the first candidate but never match it.
+            $profile = Registry::fromArray(['default' => 'orders', 'profiles' => ['orders' => [
+                'prefix' => 'ord', 'tag' => 1, 'current' => 2,
+                'versions' => [2 => [
+                    'driver' => 'sqids', 'min_length' => 8, 'blocklist' => array_fill(0, 400, 'cYuM'),
+                ]],
+            ]]])->profile();
+            $code = 'ord_2_cYuiauwM';
+            self::assertSame($code, $profile->encode(42));
+            ini_set('pcre.backtrack_limit', '200');
+            try {
+                $profile->encode(42);
+                self::fail('Match failure ignored.');
+            } catch (EncodingFailure $error) {
+                self::assertInstanceOf(BlocklistMatchFailure::class, $error->getPrevious());
+                self::assertSame(PREG_BACKTRACK_LIMIT_ERROR, $error->getPrevious()->getCode());
+            }
+            try {
+                $profile->decode($code);
+                self::fail('Canonical re-encoding did not fail.');
+            } catch (NonCanonicalCode $error) {
+                self::assertInstanceOf(EncodingFailure::class, $error->getPrevious());
+                self::assertInstanceOf(BlocklistMatchFailure::class, $error->getPrevious()->getPrevious());
+            }
+            self::assertNull($profile->tryDecode($code));
+            self::assertFalse($profile->isValid($code));
+        } finally {
+            ini_set('pcre.backtrack_limit', $limit);
+            ini_set('pcre.jit', $jit);
         }
     }
 }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace P5ych0\IdObfuscator\Driver;
 
 use P5ych0\IdObfuscator\Checksum\CrockfordChecksum;
-use P5ych0\IdObfuscator\Contracts\VersionDriver;
+use P5ych0\IdObfuscator\Contracts\CanonicalBodyDriver;
 use P5ych0\IdObfuscator\Exception\ChecksumMismatch;
 use P5ych0\IdObfuscator\Exception\InvalidCode;
 use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
@@ -18,7 +18,7 @@ use P5ych0\IdObfuscator\Permutation\FeistelPermutation;
 use P5ych0\IdObfuscator\Radix\RadixCodec;
 
 /** @internal Construct version drivers through Registry. */
-final readonly class SerialF1Driver implements VersionDriver
+final readonly class SerialF1Driver implements CanonicalBodyDriver
 {
     public const MAXIMUM_ID = 68719476735;
 

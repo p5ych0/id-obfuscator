@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace P5ych0\IdObfuscator\Profile;
 
+use P5ych0\IdObfuscator\Contracts\CanonicalBodyDriver;
 use P5ych0\IdObfuscator\Contracts\DecodedId;
 use P5ych0\IdObfuscator\Contracts\BareVersionDriver;
 use P5ych0\IdObfuscator\Contracts\PublicIdCodec;
@@ -59,24 +60,12 @@ final readonly class Profile implements PublicIdCodec
     {
         if ($this->prefix === null) {
             // Bare formats have one fixed version; checksummed serials carry their slot.
-            $version = ($this->drivers[1] ?? null) instanceof BareVersionDriver ? 1 : SerialF1Driver::readVersion($encoded);
+            $version = ($this->drivers[1] ?? null) instanceof BareVersionDriver
+                ? 1
+                : SerialF1Driver::readVersion($encoded);
             $body = $encoded;
         } else {
-            if (
-                strlen($encoded) > 128
-                || preg_match('/\A([a-z][a-z0-9]{1,11})_([1-9][0-9]*)_([A-Za-z0-9]+)\z/', $encoded, $parts) !== 1
-            ) {
-                throw new MalformedCode('Invalid public ID syntax.');
-            }
-            if ($parts[1] !== $this->prefix) {
-                throw new WrongProfile('The public ID belongs to another profile.');
-            }
-            // Check before conversion: arbitrarily long decimal versions must never overflow.
-            if (strlen($parts[2]) > 3 || (int) $parts[2] > 255) {
-                throw new UnsupportedVersion('Unsupported public ID version.');
-            }
-            $version = (int) $parts[2];
-            $body = $parts[3];
+            [$version, $body] = $this->parseUrl($encoded);
         }
 
         if (!isset($this->drivers[$version])) {
@@ -88,7 +77,11 @@ final readonly class Profile implements PublicIdCodec
         if ($id < 1 || $id > $driver->maximumId()) {
             throw new OutOfRange('The decoded ID is outside the profile range.');
         }
-        if ($this->encodeVersion($id, $version) !== $encoded) {
+        // Rebuild the envelope with the version read, even if another writer is active.
+        $canonical = $driver instanceof CanonicalBodyDriver
+            ? $this->wrap($body, $version)
+            : $this->encodeVersion($id, $version);
+        if ($canonical !== $encoded) {
             throw new NonCanonicalCode('The public ID is not canonical.');
         }
 
@@ -145,14 +138,38 @@ final readonly class Profile implements PublicIdCodec
         return $result;
     }
 
+    /** @return array{int, string} */
+    private function parseUrl(string $encoded): array
+    {
+        if (
+            strlen($encoded) > 128
+            || preg_match('/\A([a-z][a-z0-9]{1,11})_([1-9][0-9]*)_([A-Za-z0-9]+)\z/', $encoded, $parts) !== 1
+        ) {
+            throw new MalformedCode('Invalid public ID syntax.');
+        }
+        if ($parts[1] !== $this->prefix) {
+            throw new WrongProfile('The public ID belongs to another profile.');
+        }
+        // Check before conversion: arbitrarily long decimal versions must never overflow.
+        if (strlen($parts[2]) > 3 || (int) $parts[2] > 255) {
+            throw new UnsupportedVersion('Unsupported public ID version.');
+        }
+
+        return [(int) $parts[2], $parts[3]];
+    }
+
     private function encodeVersion(int $value, int $version): string
     {
         $driver = $this->drivers[$version];
         if ($value < 1 || $value > $driver->maximumId()) {
             throw new InvalidValue('ID is outside the profile range.');
         }
-        $body = $driver->encode($value);
 
+        return $this->wrap($driver->encode($value), $version);
+    }
+
+    private function wrap(string $body, int $version): string
+    {
         return $this->prefix === null ? $body : $this->prefix . '_' . $version . '_' . $body;
     }
 }

@@ -1,9 +1,73 @@
 # ID Obfuscator
 
 [![Tests](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml/badge.svg)](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml)
-[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.72%25-brightgreen)](#tests-and-coverage)
+[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.85%25-brightgreen)](#tests-and-coverage)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+> **Warning. Some `short-url` codes look exactly like numeric IDs.** With the settings in this README, `"157"` decodes to order 458. If `/orders/157` used to open order 157, reusing that path for compact codes could open a different order. Keep existing numeric URLs and compact codes on separate paths when both are in use. Preserve case and leading zeros. The route determines the profile because `short-url` carries no type or version marker.
+
+## Installation
+
+[Packagist](https://packagist.org/packages/p5ych0/id-obfuscator) ·
+[Laravel adapter](https://github.com/p5ych0/laravel-id-obfuscator)
+
+Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
+reference codecs need no third-party runtime package or optional extension.
+
+Install from Packagist. The constraint below accepts stable 1.1 and 1.2 releases.
+
+```sh
+composer require p5ych0/id-obfuscator:^1.1
+```
+
+No custom repository or prerelease stability setting is required. The package
+manifest contains no private repository path or hardcoded release version.
+All formats below are available since 1.1.0. Use 1.2 or later for the additional
+serial diagnostics and typed Sqids matching failures.
+Existing canonical RC1/RC2/RC3 outputs are preserved.
+
+## Quick start
+
+Use `short-url` for compact links when the route identifies the resource. Some
+codes contain only digits. Give them a separate path if numeric links already
+exist. Choose `radix-f1` when a copied code needs a resource prefix and version.
+
+Save this as `example.php` next to your project's `vendor/` directory.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use P5ych0\IdObfuscator\Registry;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$shortUrl = [
+    'driver' => 'short-url',
+    'alphabet' => 'CB1Aqayku37HspzE8olFgmxvjhdDw04962frcnbet5i',
+    'multiplier' => 47,
+    'offset' => 2341,
+];
+$config = [
+    'default' => 'orders',
+    'profiles' => ['orders' => ['current' => 1, 'versions' => [1 => $shortUrl]]],
+];
+$registry = Registry::fromArray($config);
+$orders = $registry->profile();
+$code = $orders->encode(42);
+
+assert($code === 'E09');
+assert($orders->decode($code) === 42);
+assert($orders->tryDecode('42') === null);
+assert($orders->encode(1) === 'vrc');
+```
+
+Run `php -d zend.assertions=1 example.php`. For a separate printed-number
+workflow, see [printed numbers](#printed-numbers).
+
+## Overview
 
 **Keep integer database keys. Share compact or versioned public identifiers.**
 
@@ -67,7 +131,7 @@ tag, key or other format parameter can change the output.
 | A customer opens order 42 from an SMS | `short-url` | `/orders/E09` | A small link; the `/orders/` route tells the application which profile to use |
 | A support tool receives codes copied from several resource types | `radix-f1` | `ord_1_0498N2nk5qABTh` | The `ord` prefix and version identify the expected reader; no optional dependencies |
 | An API already uses versioned IDs but wants shorter codes | `sqids` | `ord_2_cYuiauwM` | Keep the profile/version envelope, with the optional Sqids dependency and a deliberate reader rollout |
-| A repair shop prints job numbers on paper receipts | `serial-feistel` | Job 42: `DAP 3146072` with the quick-start settings | Explicit key and mask; also supports shorter two-letter and six-digit layouts |
+| A repair shop prints job numbers on paper receipts | `serial-feistel` | Job 42: `DAP 3146072` with the additional profile settings | Explicit key and mask; also supports shorter two-letter and six-digit layouts |
 | Several warehouses share an agreed Feistel key and number range | `serial-feistel`, `letters: true` | Item 42: `DAP 3146072` | Every participant freezes the same key, mask and printed widths |
 | An internal catalog explicitly wants a fixed mapping without a key | `serial-a3d7` | Item 42: `AXQ 2227521` | Uses all 175760000000 three-letter/seven-digit strings; the same ID has the same code in every installation |
 | A machine interface accepts decimal digits only | `serial-feistel`, `letters: false` | Item 42: `20433146072` | Fixed-width decimal text; preserve leading zeros instead of treating it as another integer |
@@ -84,74 +148,25 @@ then decide whether you need configurable Feistel parameters or a checksum.
 The two three-letter formats look alike but produce different values; never
 guess their decoder from appearance.
 
-## Installation
+## Additional profiles
 
-Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
-reference codecs need no third-party runtime package or optional extension.
-
-Install the **1.1 stable release** from Packagist:
-
-```sh
-composer require p5ych0/id-obfuscator:^1.1
-```
-
-No custom repository or prerelease stability setting is required. The package
-manifest contains no private repository path or hardcoded release version.
-All formats below, including configurable Feistel widths, are included in 1.1.0.
-Existing canonical RC1/RC2/RC3 outputs are preserved.
-
-## Quick start
-
-Save this as `example.php` next to the consuming project's `vendor/` directory:
+Continue the quick start with separate profiles for projects and printed tickets.
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use P5ych0\IdObfuscator\Registry;
-
-require __DIR__.'/vendor/autoload.php';
-
-$shortUrl = [
-    'driver' => 'short-url',
-    'alphabet' => 'CB1Aqayku37HspzE8olFgmxvjhdDw04962frcnbet5i',
-    'multiplier' => 47,
-    'offset' => 2341,
+$config['profiles']['projects'] = ['current' => 1, 'versions' => [1 => $shortUrl]];
+$config['profiles']['tickets'] = [
+    'current' => 1,
+    'versions' => [1 => [
+        'driver' => 'serial-feistel',
+        'key' => 0xDC1FA093,
+        'mask' => 0x3FFFF,
+        'letters' => true,
+    ]],
 ];
-$config = [
-    'default' => 'orders',
-    'profiles' => [
-        'orders' => [
-            'current' => 1, 'versions' => [1 => $shortUrl],
-        ],
-        'projects' => [
-            'current' => 1, 'versions' => [1 => $shortUrl],
-        ],
-        'tickets' => [
-            'current' => 1,
-            'versions' => [1 => [
-                'driver' => 'serial-feistel',
-                'key' => 0xDC1FA093,
-                'mask' => 0x3FFFF,
-                'letters' => true,
-            ]],
-        ],
-    ],
-];
-
 $registry = Registry::fromArray($config);
-$orders = $registry->profile();
-$code = $orders->encode(42);
-
-assert($code === 'E09');
-assert($orders->decode($code) === 42);
 assert($registry->profile('projects')->encode(7) === 'qvj');
-assert($orders->tryDecode('42') === null);
-assert($orders->encode(1) === 'vrc');
 ```
 
-Run assertion-based examples with `php -d zend.assertions=1 example.php`.
 `Registry::fromArray()` validates the entire configuration before returning a
 registry. Profiles are immutable. Changing the original configuration array does
 not change an existing registry.
@@ -198,7 +213,7 @@ assert($details->version === 1 && $details->isCurrent);
 ```
 
 `tryDecode()` catches only invalid-code errors. Missing dependencies, bad
-configuration and generation failures remain visible. `isValid()` checks the
+configuration and write failures remain visible. See [Sqids blocklist limits](#sqids-blocklist-limits) for failures during canonical reading. `isValid()` checks the
 format; it does not check whether a record exists or is accessible.
 
 ### Process a list without losing order or duplicates
@@ -239,7 +254,7 @@ A custom alphabet does not modify the fixed alphabets of configured profile driv
 
 ## Printed numbers
 
-Use the `tickets` profile from the quick start when a repair receipt, warehouse
+Use the `tickets` profile from [additional profiles](#additional-profiles) when a repair receipt, warehouse
 label or document needs a number controlled by your own Feistel settings:
 
 ```php
@@ -389,10 +404,17 @@ $checkedTickets = Registry::fromArray([
     ]],
 ])->profile();
 
+assert($checkedTickets->encode(8) === '23AK-F0ST-$');
 assert($checkedTickets->encode(42) === '25C9-YSQ0-H');
 assert($checkedTickets->tryDecode('25c9 ysqo h') === null);
 assert($checkedTickets->decode(SerialInput::normalize('25c9 ysqo h')) === 42);
 ```
+
+In `XXXX-XXXX-C`, the eight `X` positions carry Base32 data including the
+version. The final `C` is a single check symbol from the 37-character check
+alphabet. For example, in `23AK-F0ST-$` for ID 8, `$` is the check symbol.
+The updated core describes these sets separately as `alphabet` and
+`check_alphabet` at the top level and in each `version_details` entry.
 
 Strict decoding accepts only `XXXX-XXXX-C`. Manual normalization removes only
 ASCII spaces and hyphens, uppercases letters and maps O to 0 and I/L to 1. Then
@@ -443,6 +465,24 @@ assert($sequence->decode('86Rf07') === [1, 2, 3]);
 
 This is distinct from `encodeMany()`, which returns one independent code per ID.
 
+### Sqids blocklist limits
+
+A blocklist can prevent Sqids from generating a code for some otherwise supported
+integers. Keep it unchanged after issuing codes. Generation reports
+`EncodingFailure` when every candidate is blocked or pattern matching fails;
+reading a code that cannot be reproduced canonically reports `NonCanonicalCode`,
+so profile `tryDecode()` returns `null`. A blocklist that exceeds PCRE compilation
+limits is rejected during construction as `InvalidConfiguration`. Filtering is
+never silently disabled by a pattern failure.
+
+For diagnosis use `decode()` and catch `NonCanonicalCode`. If `getPrevious()`
+returns an `EncodingFailure`, inspect its own `getPrevious()`. In the updated
+core, an internal `P5ych0\IdObfuscator\Bridge\Sqids\BlocklistMatchFailure` carries the PCRE error
+number in `getCode()`. Exhausted candidates retain the upstream
+`InvalidArgumentException`. A plain canonical mismatch has no encoding cause.
+`tryDecode()` discards this distinction. Keep codes and patterns out of logs.
+Changing the outer exception would require a future major release.
+
 ## Structured references
 
 Use this separate API when an integration requires a UUID or the reference must
@@ -477,16 +517,6 @@ changes the reference; keep it fixed for permanent resource identifiers.
 
 References do not use `Registry` profiles and do not select models. The
 [wire-format contract](docs/REFERENCE-FORMAT.md) describes fields and rejection rules.
-
-### Sqids blocklist limits
-
-A blocklist can prevent Sqids from generating a code for some otherwise supported
-integers. Keep it unchanged after issuing codes. Generation reports
-`EncodingFailure` when every candidate is blocked or pattern matching fails;
-reading a code that cannot be reproduced canonically reports `NonCanonicalCode`,
-so profile `tryDecode()` returns `null`. A blocklist that exceeds PCRE compilation
-limits is rejected during construction as `InvalidConfiguration`. Filtering is
-never silently disabled by a pattern failure.
 
 ## Handling invalid input
 
@@ -542,18 +572,18 @@ without adding private paths to published manifests.
 Source fixtures are self-contained. Tests cover fixed vectors, exact BIGINT
 arithmetic, 100,000 seeded F1 samples per width, all checksum symbols, version
 rollbacks and malformed references. The local verification below covers this
-1.1.0 source. Production application behavior requires its own integration checks.
+1.2.0 source. Production application behavior requires its own integration checks.
 
 ### Tests and coverage
 
-Recorded for **1.1.0** on **2026-12-18**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
+Measured locally for **1.2.0** on **2026-12-18**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
 
 | Metric | Result |
 |---|---|
-| PHPUnit tests | 884 passing |
-| Assertions | 5,122,930 |
-| Line coverage | 92.72% (700/755) |
-| Coverage scope | All 54 PHP source files in `src/`; no vendor or test files |
+| PHPUnit tests | 887 passing |
+| Assertions | 5,122,988 |
+| Line coverage | 92.85% (714/769) |
+| Coverage scope | All 56 PHP source files in `src/`; no vendor or test files |
 
 These measurements include the stable-release audit, independent collision and
 integer-boundary checks, and Sqids blocklist failure regressions.
