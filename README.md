@@ -1,7 +1,7 @@
 # ID Obfuscator
 
 [![Tests](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml/badge.svg)](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml)
-[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-91.98%25-brightgreen)](#tests-and-coverage)
+[![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.45%25-brightgreen)](#tests-and-coverage)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -34,7 +34,7 @@ formats carry those markers for applications that need multiple readers.
 - **Keep the schema.** Integer primary keys, joins and existing database indexes stay intact.
 - **Decode before querying.** A malformed code can be rejected without a database request.
 - **Choose URL length.** Use compact codes with explicit route context, or versioned codes that distinguish resource types themselves.
-- **Choose a printed format.** Use three letters and seven digits, or a checksummed serial with explicit input normalization.
+- **Choose a printed format.** Use configurable Feistel serials, or a checksummed serial with explicit input normalization.
 - **Change formats deliberately.** Readers can accept several immutable versions while one version writes new codes.
 - **Stay framework-independent.** The core works in any PHP application. A separate `p5ych0/laravel-id-obfuscator` package supplies Eloquent and Artisan integration.
 
@@ -47,8 +47,8 @@ These are the supplied example settings, not interchangeable spellings of one fo
 | Original compact URLs | `short-url` profile | `E09` for 42; `vrc` for 1 | 1..196241958230952626 with defaults | None |
 | Versioned resource URLs | `radix-f1` profile | `ord_1_0498N2nk5qABTh` for 42 | 1..PHP_INT_MAX | None |
 | Shorter versioned URLs | `sqids` profile | `ord_2_cYuiauwM` for 42 | 1..PHP_INT_MAX | Sqids, mbstring, GMP or BCMath |
-| Three letters and seven digits | `serial-a3d7` profile | `AXQ 2227521` for 42 | 1..175760000000 | None |
-| Configurable Feistel serials | `serial-feistel` profile | `DAP 3146072` for 42 with defaults | Mask-dependent; default 1..68719476735 | None |
+| Configurable printed serials | `serial-feistel` profile | `DAP 3146072` for 42 with defaults | Mask- and layout-dependent; default 1..68719476735 | None |
+| Optional fixed three-letter layout | `serial-a3d7` profile | `AXQ 2227521` for 42 | 1..175760000000 | None |
 | Printed numbers with a checksum | `serial-f1` profile | `25C9-YSQ0-H` for 42 | 1..68719476735 | None |
 | Plain integer conversion | `RadixCodec` | Base62 `g` for 42 | 0..PHP_INT_MAX | None |
 | ID plus small metadata | `ReferenceCodec` implementations | UUIDv8 or 22-character Base64URL | Positive ID, tag, optional value, flags | None |
@@ -67,8 +67,9 @@ tag, key or other format parameter can change the output.
 | A customer opens order 42 from an SMS | `short-url` | `/orders/E09` | A small link; the `/orders/` route tells the application which profile to use |
 | A support tool receives codes copied from several resource types | `radix-f1` | `ord_1_0498N2nk5qABTh` | The `ord` prefix and version identify the expected reader; no optional dependencies |
 | An API already uses versioned IDs but wants shorter codes | `sqids` | `ord_2_cYuiauwM` | Keep the profile/version envelope, with the optional Sqids dependency and a deliberate reader rollout |
-| A repair shop prints job numbers on paper receipts | `serial-a3d7` | Job 42: `AXQ 2227521`; job 7: `NHI 0075801` | A fixed three-letter/seven-digit layout, full 175760000000-number capacity, no key to configure |
-| Several warehouses share an agreed Feistel key and number range | `serial-feistel`, `letters: true` | Item 42: `DAP 3146072` | Explicit key and mask, the same printed layout, a smaller mask-defined domain |
+| A repair shop prints job numbers on paper receipts | `serial-feistel` | Job 42: `DAP 3146072` with the quick-start settings | Explicit key and mask; also supports shorter two-letter and six-digit layouts |
+| Several warehouses share an agreed Feistel key and number range | `serial-feistel`, `letters: true` | Item 42: `DAP 3146072` | Every participant freezes the same key, mask and printed widths |
+| An internal catalog explicitly wants a fixed mapping without a key | `serial-a3d7` | Item 42: `AXQ 2227521` | Uses all 175760000000 three-letter/seven-digit strings; the same ID has the same code in every installation |
 | A machine interface accepts decimal digits only | `serial-feistel`, `letters: false` | Item 42: `20433146072` | Fixed-width decimal text; preserve leading zeros instead of treating it as another integer |
 | A customer reads a warranty number to support by phone | `serial-f1` | `25C9-YSQ0-H` | The final checksum helps detect entry mistakes; explicit normalization accepts a manually typed `25c9 ysqo h` |
 | An internal export needs a compact representation of a counter | `RadixCodec` | Counter 42: Base62 `g` | Simple reversible base conversion; no profile, scrambling or type marker |
@@ -88,10 +89,10 @@ guess their decoder from appearance.
 Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
 reference codecs need no third-party runtime package or optional extension.
 
-Install the **1.1.0-rc.2 prerelease** from Packagist:
+Install the **1.1.0-rc.3 prerelease** from Packagist:
 
 ```sh
-composer require p5ych0/id-obfuscator:1.1.0-rc.2
+composer require p5ych0/id-obfuscator:1.1.0-rc.3
 ```
 
 The new `short-url`, `serial-a3d7` and `serial-feistel` drivers require RC2 or
@@ -101,6 +102,9 @@ application's minimum stability. After a stable release is published, use
 `composer require p5ych0/id-obfuscator:^1.1` instead.
 The package manifest contains no private repository path,
 forced development stability or hardcoded release version.
+
+Configurable Feistel widths require RC3 or later. RC2 supports only the default
+three letters and seven digits; its existing outputs are unchanged.
 
 ## Quick start
 
@@ -132,7 +136,12 @@ $config = [
         ],
         'tickets' => [
             'current' => 1,
-            'versions' => [1 => ['driver' => 'serial-a3d7']],
+            'versions' => [1 => [
+                'driver' => 'serial-feistel',
+                'key' => 0xDC1FA093,
+                'mask' => 0x3FFFF,
+                'letters' => true,
+            ]],
         ],
     ],
 ];
@@ -158,8 +167,8 @@ other drivers. A compact code carries no model identity: the same settings and
 ID produce the same code in different profiles. Select a profile from the route
 or trusted application context. Versioned URL prefixes and tags must be unique
 within a registry. Serial profiles have no URL prefix. Crockford serial slots
-must be unique; the three-letter format has one fixed version and may appear
-in one profile per registry. Unknown fields are rejected rather than ignored.
+must be unique; each of `serial-feistel` and `serial-a3d7` has one fixed version
+and may appear in one profile per registry. Unknown fields are rejected rather than ignored.
 
 The compact alphabet accepts 2..64 unique URL-safe ASCII characters; its order
 matters. The multiplier must be positive and the offset nonnegative. The maximum
@@ -168,6 +177,14 @@ silently uses floating point. Code length grows with the ID and chosen base.
 Freeze all three settings after issuing codes. See the
 [compact format contract](docs/SHORT-URL-FORMAT.md) for exact parsing and the
 historical floating-point limitation.
+
+Within one immutable configuration, distinct supported IDs have distinct codes.
+There is no checksum: a typo can decode successfully to another ID (`E09` is 42,
+while `t09` is 59 with these settings). Changing the offset to 2388 makes `E09`
+decode to 41. Keep exact case and choose the decoder from trusted context;
+`tryDecode()` cannot detect a valid code supplied by mistake. See
+[uniqueness and decoding mistakes](docs/SHORT-URL-FORMAT.md#uniqueness-and-decoding-mistakes)
+for the proof, rejected inputs and cross-configuration limits.
 
 ## Everyday operations
 
@@ -228,32 +245,139 @@ A custom alphabet does not modify the fixed alphabets of configured profile driv
 
 ## Printed numbers
 
-Use the `tickets` profile from the quick start:
+Use the `tickets` profile from the quick start when a repair receipt, warehouse
+label or document needs a number controlled by your own Feistel settings:
 
 ```php
 $tickets = $registry->profile('tickets');
 $number = $tickets->encode(42);
 
-assert($number === 'AXQ 2227521');
+assert($number === 'DAP 3146072');
 assert($tickets->decode($number) === 42);
-assert($tickets->encode(7) === 'NHI 0075801');
-assert($registry->describe('tickets')['max_id'] === 175760000000);
+assert($registry->describe('tickets')['max_id'] === 68719476735);
 ```
 
-`serial-a3d7` always produces three uppercase Latin letters, one ASCII space and
-exactly seven decimal digits. Leading zeros are significant. IDs are **1 through
-175760000000**, inclusive: all `26³ × 10⁷` strings are used exactly once. Encoding
-zero, a negative number or an ID above the maximum throws `InvalidValue`; it never
-wraps, truncates or lengthens a number. The ordering is permuted, so the largest
-ID does not necessarily produce `ZZZ 9999999`.
+The default layout has three uppercase Latin letters, one ASCII space and seven
+zero-padded digits. Choose the key, mask and layout before issuing any numbers,
+then keep them unchanged. The core requires an explicit mask; it never silently
+shrinks a configured domain to make a number fit.
 
-Decoding requires the exact format. Lowercase, missing or extra spaces, tabs,
-Unicode lookalikes and six/eight-digit suffixes are rejected. There is no checksum:
-a typo that still matches the format represents another valid ID. There is also
-no embedded version or profile marker. Use one immutable version `1` and one
-`serial-a3d7` profile per registry; select it explicitly in application code.
-Do not mix it with URL or Crockford versions in the same profile. See the
-[format contract](docs/SERIAL-FORMAT.md) for the exact domain and permutation.
+### Choose two or three letters and six or seven digits
+
+Custom widths require RC3 or later; RC2 keeps the default layout.
+The table uses key `0xDC1FA093` and the largest supported mask that fits each
+layout. Smaller valid masks reduce the allowed ID range.
+
+| Real situation | Layout | ID 42 | Text capacity | Largest fitting mask | Maximum positive ID |
+|---|---|---|---:|---|---:|
+| A small service counter needs a compact receipt reference | `AA 999999` | `IF 475096` | 676000000 | `0x3FFF` (14 bits) | 268435455 |
+| A warehouse label reserves two letters and a longer number | `AA 9999999` | `CI 5836012` | 6760000000 | `0xFFFF` (16 bits) | 4294967295 |
+| A document template reserves three letters and six digits | `AAA 999999` | `KJA 787919` | 17576000000 | `0x1FFFF` (17 bits) | 17179869183 |
+| A larger registry keeps the default printed layout | `AAA 9999999` | `DAP 3146072` | 175760000000 | `0x3FFFF` (18 bits) | 68719476735 |
+
+Text capacity counts all possible strings; the Feistel mask determines the
+actual supported IDs. With `b` mask bits, IDs are `1..2^(2b)-1`. The full
+permutation domain must fit the selected layout, including the reserved zero
+input. An oversized mask is rejected during registry construction, before any
+ID is encoded. Formatting never truncates a result or reduces it modulo the
+text capacity.
+
+For a **new, separately selected** small-receipt workflow:
+
+```php
+$smallReceiptRegistry = Registry::fromArray([
+    'default' => 'small_receipts',
+    'profiles' => ['small_receipts' => [
+        'current' => 1,
+        'versions' => [1 => [
+            'driver' => 'serial-feistel',
+            'key' => 0xDC1FA093,
+            'mask' => 0x3FFF,
+            'letters' => true,
+            'letter_count' => 2,
+            'digit_count' => 6,
+        ]],
+    ]],
+]);
+$smallReceipts = $smallReceiptRegistry->profile();
+assert($smallReceipts->encode(42) === 'IF 475096');
+assert($smallReceipts->decode('IF 475096') === 42);
+assert($smallReceiptRegistry->describe('small_receipts')['max_id'] === 268435455);
+```
+
+`letter_count` defaults to `3`; `digit_count` defaults to `7`. Both must be
+integers with one of the supported values. Leading zeros are significant and
+always preserved. Parsing accepts exactly the configured widths and one ASCII
+space: no case folding, trimming, Unicode lookalikes or automatic repairs.
+There is no checksum or embedded configuration marker. Use one immutable version
+`1` and one `serial-feistel` profile per registry, selected by trusted application
+context. Never try several decoders until one accepts an input.
+
+### Use decimal text for a numeric-only interface
+
+A separate fresh profile can use the same permutation with decimal output:
+
+```php
+$numericSettings = $config['profiles']['tickets']['versions'][1];
+$numericSettings['letters'] = false;
+$numericTickets = Registry::fromArray([
+    'default' => 'numeric_tickets',
+    'profiles' => ['numeric_tickets' => [
+        'current' => 1, 'versions' => [1 => $numericSettings],
+    ]],
+])->profile();
+assert($numericTickets->encode(42) === '20433146072');
+assert($numericTickets->decode('20433146072') === 42);
+```
+
+Keep this result as text so leading zeros survive. Numeric mode permits masks of
+2..31 bits and derives its decimal width from the mask. The optional printed
+counts are validated but do not change numeric output or its domain. Changing
+mode on an already-issued profile is not a migration procedure.
+
+### Why different IDs do not collide
+
+For one immutable configuration, the Feistel rounds form a reversible permutation
+of the binary domain. Fixed-width base-26 letters and decimal digits uniquely
+represent each permitted output rank. Composing these two one-to-one mappings
+cannot assign the same serial to different supported IDs. The capacity check is
+essential: taking a remainder or discarding characters to force a fit would lose
+that property.
+
+The source tests check independent vectors for every layout, exhaustive small
+binary domains, every supported mask width, boundary keys, and deterministic
+large-domain samples. These checks exercise the implementation; they do not
+exhaustively enumerate the largest domains. The structural guarantee applies
+**within one fixed configuration**. Different keys or configurations may assign
+the same printed text to different IDs. There is no cryptographic secrecy or
+access-control guarantee, and a syntactically valid typo may identify another ID.
+See the [Feistel format contract](docs/FEISTEL-FORMAT.md).
+
+### Optional fixed layout without a key
+
+`serial-a3d7` remains available for applications that deliberately want the fixed
+three-letter/seven-digit mapping and its complete text capacity:
+
+```php
+$fixedRegistry = Registry::fromArray([
+    'default' => 'fixed_catalog',
+    'profiles' => ['fixed_catalog' => [
+        'current' => 1,
+        'versions' => [1 => ['driver' => 'serial-a3d7']],
+    ]],
+]);
+$fixedCatalog = $fixedRegistry->profile();
+assert($fixedCatalog->encode(42) === 'AXQ 2227521');
+assert($fixedCatalog->decode('AXQ 2227521') === 42);
+assert($fixedRegistry->describe('fixed_catalog')['max_id'] === 175760000000);
+```
+
+This driver has a fixed algorithm and no configurable key: the same ID produces
+the same number in every installation. It uses all `26³ × 10⁷` strings exactly
+once for positive IDs, with no checksum or embedded version marker. It is a
+separate algorithm from `serial-feistel`, despite the matching default layout.
+Keep existing readers for numbers already issued with either driver; do not
+reinterpret them. Its contract is [the fixed serial format](docs/SERIAL-FORMAT.md).
 
 ### Optional checksummed serials
 
@@ -282,35 +406,6 @@ call `decode()` to validate the checksum and ID. Normalization is never automati
 for URL input. The final symbol can include `*`, `~`, `$`, `=` or `U`, so serial
 numbers are not the URL format. `SerialInput` applies only to `serial-f1`;
 it does not normalize three-letter serials.
-
-### Configurable Feistel serials
-
-To use the original Feistel round-key schedule with an explicit key and mask:
-
-```php
-$feistelConfig = ['default' => 'serials', 'profiles' => ['serials' => [
-    'current' => 1,
-    'versions' => [1 => [
-        'driver' => 'serial-feistel',
-        'key' => 0xDC1FA093,
-        'mask' => 0x3FFFF,
-        'letters' => true,
-    ]],
-]]];
-$serials = Registry::fromArray($feistelConfig)->profile();
-assert($serials->encode(42) === 'DAP 3146072');
-assert($serials->decode('DAP 3146072') === 42);
-
-$feistelConfig['profiles']['serials']['versions'][1]['letters'] = false;
-assert(Registry::fromArray($feistelConfig)->profile()->encode(42) === '20433146072');
-```
-
-The mask bounds the ID domain. With the default 18-bit mask the maximum is
-68719476735. Letter mode always keeps the requested three-letter/seven-digit
-layout and accepts masks of 2..18 consecutive one bits. Numeric mode uses fixed
-width decimal output and allows 2..31 mask bits. Neither mode has a checksum or
-embedded version; keep its one version `1` immutable. There may be one
-`serial-feistel` profile per registry. See [Feistel parameters](docs/FEISTEL-FORMAT.md).
 
 ## Optional versioned URLs with Sqids
 
@@ -443,19 +538,20 @@ without adding private paths to published manifests.
 Source fixtures are self-contained. Tests cover fixed vectors, exact BIGINT
 arithmetic, 100,000 seeded F1 samples per width, all checksum symbols, version
 rollbacks and malformed references. The local verification below covers this
-RC2 source. Production application behavior requires its own integration checks.
+RC3 source. Production application behavior requires its own integration checks.
 
 ### Tests and coverage
 
-Recorded on **2026-12-17**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
+Recorded on **2026-12-18**, with PHP 8.5.13, PCOV 1.0.12 and PHPUnit 11.5.58:
 
 | Metric | Result |
 |---|---|
-| PHPUnit tests | 567 passing |
-| Assertions | 782,187 |
-| Line coverage | 91.98% (654/711) |
-| Coverage scope | All 53 PHP source files in `src/`; no vendor or test files |
+| PHPUnit tests | 875 passing |
+| Assertions | 5,122,915 |
+| Line coverage | 92.45% (686/742) |
+| Coverage scope | All 54 PHP source files in `src/`; no vendor or test files |
 
+These measurements include the RC3 width and compact-decoder audit tests.
 The coverage badge records this measured source snapshot; the Tests badge shows
 live public CI status for the repository's current revision.
 PCOV measures line coverage, not branch or path coverage.

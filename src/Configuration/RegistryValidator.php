@@ -8,7 +8,7 @@ use P5ych0\IdObfuscator\Exception\InvalidConfiguration;
 
 /**
  * @internal Validates complete registries before any driver is constructed.
- * @phpstan-type VersionDefinition array{driver: 'radix-f1'|'serial-f1'|'serial-a3d7'}|array{driver: 'sqids', min_length: int, blocklist: list<string>}|array{driver: 'short-url', alphabet: string, multiplier: int, offset: int}|array{driver: 'serial-feistel', key: int, mask: int, letters: bool}
+ * @phpstan-type VersionDefinition array{driver: 'radix-f1'|'serial-f1'|'serial-a3d7'}|array{driver: 'sqids', min_length: int, blocklist: list<string>}|array{driver: 'short-url', alphabet: string, multiplier: int, offset: int}|array{driver: 'serial-feistel', key: int, mask: int, letters: bool, letter_count: int, digit_count: int}
  * @phpstan-type ProfileDefinition array{current: int, versions: array<int, VersionDefinition>, prefix?: string, tag?: int}
  * @phpstan-type RegistryDefinition array{default: string, profiles: array<string, ProfileDefinition>}
  */
@@ -135,7 +135,7 @@ final class RegistryValidator
         self::fields($options, match ($driver) {
             'sqids' => ['driver', 'min_length', 'blocklist'],
             'short-url' => ['driver', 'alphabet', 'multiplier', 'offset'],
-            'serial-feistel' => ['driver', 'key', 'mask', 'letters'],
+            'serial-feistel' => ['driver', 'key', 'mask', 'letters', 'letter_count', 'digit_count'],
             default => ['driver'],
         }, $path);
         $definition = match ($driver) {

@@ -10,7 +10,6 @@ use P5ych0\IdObfuscator\Exception\InvalidCode;
 use P5ych0\IdObfuscator\Exception\InvalidValue;
 use P5ych0\IdObfuscator\Exception\MalformedCode;
 use P5ych0\IdObfuscator\Exception\OutOfRange;
-use P5ych0\IdObfuscator\Format\AlphaSerialFormat;
 use P5ych0\IdObfuscator\Permutation\ConfigurableFeistelPermutation;
 
 /** @internal Construct version drivers through Registry. */
@@ -19,9 +18,14 @@ final readonly class FeistelSerialDriver implements BareVersionDriver
     private FeistelParameters $parameters;
     private ConfigurableFeistelPermutation $permutation;
 
-    public function __construct(int $key, int $mask, bool $letters)
-    {
-        $this->parameters = new FeistelParameters($key, $mask, $letters);
+    public function __construct(
+        int $key,
+        int $mask,
+        bool $letters,
+        int $letterCount = 3,
+        int $digitCount = 7,
+    ) {
+        $this->parameters = new FeistelParameters($key, $mask, $letters, $letterCount, $digitCount);
         $this->permutation = new ConfigurableFeistelPermutation($key, $mask);
     }
 
@@ -40,7 +44,7 @@ final readonly class FeistelSerialDriver implements BareVersionDriver
             return str_pad((string) $number, $this->parameters->decimalWidth, '0', STR_PAD_LEFT);
         }
 
-        return AlphaSerialFormat::format($number);
+        return $this->parameters->formatter->format($number);
     }
 
     public function decode(string $encoded): int
@@ -69,7 +73,7 @@ final readonly class FeistelSerialDriver implements BareVersionDriver
     private function parse(string $encoded): int
     {
         if ($this->parameters->letters) {
-            return AlphaSerialFormat::parse($encoded);
+            return $this->parameters->formatter->parse($encoded);
         }
         if (preg_match('/\A[0-9]{' . $this->parameters->decimalWidth . '}\z/D', $encoded) !== 1) {
             throw new MalformedCode('Expected a fixed-width decimal serial number.');

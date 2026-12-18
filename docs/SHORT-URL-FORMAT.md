@@ -44,6 +44,51 @@ database ID; it is accepted only if it is itself a canonical code for the chosen
 alphabet and parameters. A successfully decoded ID does not prove that a record
 exists or that the caller may access it.
 
+## Uniqueness and decoding mistakes
+
+For one unchanged valid configuration, two different supported IDs cannot produce
+the same code. This is an exact property of the format, not a probability estimate:
+
+1. A positive multiplier makes `id * multiplier + offset` injective. The declared
+   maximum prevents integer overflow; no reduction modulo a fixed domain occurs.
+2. Every positive integer has one minimal base-N digit sequence.
+3. Cumulative alphabet positions are reversible: adjacent position differences
+   recover every original digit. The alphabet contains no duplicate symbols.
+4. Decoding rejects redundant most-significant zero digits and requires an exact
+   re-encoding, so alternate spellings cannot alias an accepted ID.
+
+The multiplier does not need to be prime or coprime with the alphabet length.
+These guarantees depend on retaining the exact, case-sensitive code and selecting
+the same alphabet, multiplier and offset used to issue it.
+
+Successful decoding does **not** establish that the intended code or configuration
+was supplied. There is no checksum, embedded profile/version or authentication:
+
+| Situation | Concrete result | Application handling |
+|---|---|---|
+| One-character typing error with default settings | `E09` is ID 42, but `t09` is a valid code for ID 59 | A valid result can identify another record; use confirmation or a checksummed format where manual entry matters |
+| A different offset is selected | `E09` is ID 42 with offset 2341, but ID 41 with offset 2388, keeping the default alphabet and multiplier 47 | Freeze settings and select the decoder from trusted route/application context |
+| A URL is lowercased | `DbF` is ID 905, while `dbf` is ID 1496 with default settings | Preserve exact case in URLs, storage and comparisons |
+| Different models share settings and ID 42 | Both produce `E09` | The route supplies the model; the code is not globally unique across models or databases |
+| Redundant last symbol | `E099` is rejected rather than treated as `E09` | Keep the original text; do not strip or normalize symbols |
+| Malformed input | Whitespace, foreign symbols, overflow or a nonintegral decoded ID is rejected | `decode()` throws an `InvalidCode` subtype; `tryDecode()` returns `null` |
+
+Not every substitution, insertion, deletion or case change is rejected: some
+modified strings are other canonical codes. Divisibility is a format check, not a
+checksum. Do not use lowercased URLs, case-insensitive storage comparisons or
+successive decoder guesses to resolve a code. A numeric-looking string may also
+be a valid code for a configured alphabet; it is never a fallback raw database ID.
+Laravel bindings and existence validation cannot detect an accepted typo that
+selects another existing, accessible record. Keep model/tenant scopes and policies;
+use a checksum to help detect typing errors and signed or random tokens when
+authenticity or secrecy is required.
+
+The audit tests independently enumerate small code spaces, check canonical
+uniqueness, exercise all supported alphabet sizes and integer boundaries, and
+retain explicit accepted-typo and wrong-configuration regressions. Large integer
+domains are sampled, not exhaustively enumerated; the injectivity argument above
+is what establishes uniqueness throughout each supported domain.
+
 ## Compatibility and migration
 
 Freeze all parameters once codes are issued. There is no marker to distinguish

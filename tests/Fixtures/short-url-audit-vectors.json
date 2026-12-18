@@ -1,0 +1,431 @@
+{
+    "php_int_max": "9223372036854775807",
+    "configurations": [
+        {
+            "name": "max-multiplier-binary",
+            "alphabet": "01",
+            "multiplier": "9223372036854775807",
+            "offset": "0",
+            "maximum_id": "1",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "101010101010101010101010101010101010101010101010101010101010101"
+                }
+            ]
+        },
+        {
+            "name": "max-offset-base64",
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "multiplier": "1",
+            "offset": "9223372036854775806",
+            "maximum_id": "1",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "-_987654329"
+                }
+            ]
+        },
+        {
+            "name": "two-ids-high-offset",
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "multiplier": "1",
+            "offset": "9223372036854775805",
+            "maximum_id": "2",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "_9876543218"
+                },
+                {
+                    "id": "2",
+                    "code": "-_987654329"
+                }
+            ]
+        },
+        {
+            "name": "two-ids-high-multiplier",
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "multiplier": "4611686018427387903",
+            "offset": "1",
+            "maximum_id": "2",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "AAAAAAAAAAE"
+                },
+                {
+                    "id": "2",
+                    "code": "-_987654329"
+                }
+            ]
+        },
+        {
+            "name": "noncoprime-decimal",
+            "alphabet": "0123456789",
+            "multiplier": "10",
+            "offset": "10",
+            "maximum_id": "922337203685477579",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "02"
+                },
+                {
+                    "id": "2",
+                    "code": "03"
+                },
+                {
+                    "id": "42",
+                    "code": "037"
+                },
+                {
+                    "id": "900719925474099",
+                    "code": "0001526132129998"
+                },
+                {
+                    "id": "922337203685477579",
+                    "code": "0083071640335258021"
+                }
+            ]
+        },
+        {
+            "name": "noncoprime-base64",
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "multiplier": "64",
+            "offset": "128",
+            "maximum_id": "144115188075855869",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "AD"
+                },
+                {
+                    "id": "2",
+                    "code": "AE"
+                },
+                {
+                    "id": "42",
+                    "code": "As"
+                },
+                {
+                    "id": "900719925474099",
+                    "code": "A1B0Az-y_B"
+                },
+                {
+                    "id": "144115188075855869",
+                    "code": "A-_9876543_"
+                }
+            ]
+        },
+        {
+            "name": "noncoprime-ternary",
+            "alphabet": "abc",
+            "multiplier": "9",
+            "offset": "0",
+            "maximum_id": "1024819115206086200",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "aab"
+                },
+                {
+                    "id": "2",
+                    "code": "aac"
+                },
+                {
+                    "id": "42",
+                    "code": "aaacab"
+                },
+                {
+                    "id": "900719925474099",
+                    "code": "aaabccbbbccbabcbbbabacbcaaabbccabc"
+                },
+                {
+                    "id": "1024819115206086200",
+                    "code": "aaccbabbccbabaaabbaababbbcbaccabbbcabaac"
+                }
+            ]
+        },
+        {
+            "name": "near-max-affine",
+            "alphabet": "abc",
+            "multiplier": "3037000499",
+            "offset": "3037000500",
+            "maximum_id": "3037000499",
+            "vectors": [
+                {
+                    "id": "1",
+                    "code": "cbabacbccbaacbbbbaaca"
+                },
+                {
+                    "id": "2",
+                    "code": "bacbbcababacacbcababa"
+                },
+                {
+                    "id": "42",
+                    "code": "abcbabbaabbbbccbbbcabbca"
+                },
+                {
+                    "id": "3037000499",
+                    "code": "bbbabcbabacbaacbabbccbcccacbaabcccabcbba"
+                }
+            ]
+        }
+    ],
+    "overflows": [
+        {
+            "alphabet": "AB",
+            "code": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB"
+        },
+        {
+            "alphabet": "ABC",
+            "code": "CBAACBCCAACBCBBBCCBBCBCCCACBAABCCCABCBBA"
+        },
+        {
+            "alphabet": "ABCD",
+            "code": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC"
+        },
+        {
+            "alphabet": "ABCDE",
+            "code": "DEBCDBBCAECBDAEDDBCCBDBEDDEA"
+        },
+        {
+            "alphabet": "ABCDEF",
+            "code": "CDFBDEACEEBBCFFCCCDBDDBAB"
+        },
+        {
+            "alphabet": "ABCDEFG",
+            "code": "BBEGEEGEECGBCDCCDDEBEGB"
+        },
+        {
+            "alphabet": "ABCDEFGH",
+            "code": "AAAAAAAAAAAAAAAAAAAAAB"
+        },
+        {
+            "alphabet": "ABCDEFGHI",
+            "code": "IBABCBIIACABEDFAAECI"
+        },
+        {
+            "alphabet": "ABCDEFGHIJ",
+            "code": "IIGBIFJECIBBDADGIAJ"
+        },
+        {
+            "alphabet": "ABCDEFGHIJK",
+            "code": "IGBBKEIJAFIDFFFCEAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKL",
+            "code": "ICFFHIBCHDKEGDKIJB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLM",
+            "code": "ILKADHMGGCGLHACAAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMN",
+            "code": "IELJIJCAGEIKDDHKA"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNO",
+            "code": "IIBHNBHLNBOJLKKBC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOP",
+            "code": "AAAAAAAAAAAAAAAI"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQ",
+            "code": "JJJNOQKAADLHKGJM"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQR",
+            "code": "IAPCEMJEJAFECMAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRS",
+            "code": "SQLGCRRQJDGKQHS"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRST",
+            "code": "ISRDFCRAKIHCNFK"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTU",
+            "code": "IRNFHPIFCULIBSU"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUV",
+            "code": "ISLJVMNPEPLVMAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVW",
+            "code": "DPRDEIAMUBFCID"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWX",
+            "code": "IFFCLXWRTCJWKU"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXY",
+            "code": "IPGLJHTSIJXQUB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+            "code": "IQWGSOZSESQGYB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZa",
+            "code": "aXGDKNYCXEIUAC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZab",
+            "code": "IGANQFPSFORJUV"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabc",
+            "code": "MLAEEaaMUFEFC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcd",
+            "code": "IIKWHIUBaVKUH"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcde",
+            "code": "ILPZMdDMeCCYE"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef",
+            "code": "AAAAAAAAAAAAI"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+            "code": "ILIMZLUHTXGXc"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefgh",
+            "code": "aRMSDLIJdYDgB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi",
+            "code": "IhfXVAUDZJbRT"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij",
+            "code": "IWeIKNgOODFDE"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",
+            "code": "GBhUYVQeadXAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkl",
+            "code": "SRPXTlAFJNAAB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklm",
+            "code": "IjBOTKYGVWYO"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn",
+            "code": "IDlMcPcXlVUB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmno",
+            "code": "ImTSoDXbgmcD"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnop",
+            "code": "ICQpimDhnnhD"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq",
+            "code": "qZCaUAOYGnjB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr",
+            "code": "ICFCGdXMmrel"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrs",
+            "code": "IDcaTUTkCppC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrst",
+            "code": "arDbFBqLmLsC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstu",
+            "code": "klKXfTolPfSV"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv",
+            "code": "gqYFjKLfdfdf"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvw",
+            "code": "BSXLuPXdeKbd"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx",
+            "code": "IYiWSjtLdBtu"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxy",
+            "code": "aUmAnTteCaBC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+            "code": "ImAooJKcVKVW"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0",
+            "code": "iYyifDgIQCB"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01",
+            "code": "aLodAeOi1nc"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012",
+            "code": "IXMq1zkgRnU"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123",
+            "code": "IxFDuC2KGcC"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234",
+            "code": "4EOUdxiAJkE"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345",
+            "code": "MaQXMeRWIf0"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456",
+            "code": "g0W2YAlGuwH"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234567",
+            "code": "Im1NInLt6Nc"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345678",
+            "code": "I0uz7deO50D"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+            "code": "I4CHppck54E"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_",
+            "code": "IZIcWw7mj5D"
+        },
+        {
+            "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-",
+            "code": "AAAAAAAAAAI"
+        }
+    ]
+}

@@ -31,7 +31,7 @@ final class DriverOptions
 
     /**
      * @param array<array-key, mixed> $options
-     * @return array{key: int, mask: int, letters: bool}
+     * @return array{key: int, mask: int, letters: bool, letter_count: int, digit_count: int}
      */
     public static function feistel(array $options, string $path): array
     {
@@ -40,12 +40,26 @@ final class DriverOptions
                 throw new InvalidConfiguration($path . '.' . $field . ': expected an explicit ' . $type . '.');
             }
         }
+        foreach (['letter_count', 'digit_count'] as $field) {
+            if (array_key_exists($field, $options) && !is_int($options[$field])) {
+                throw new InvalidConfiguration($path . '.' . $field . ': expected an integer.');
+            }
+        }
         try {
-            $settings = new FeistelParameters($options['key'], $options['mask'], $options['letters']);
+            $settings = new FeistelParameters(
+                $options['key'],
+                $options['mask'],
+                $options['letters'],
+                $options['letter_count'] ?? 3,
+                $options['digit_count'] ?? 7,
+            );
         } catch (InvalidConfiguration $error) {
             throw new InvalidConfiguration($path . ': ' . $error->getMessage(), 0, $error);
         }
 
-        return ['key' => $settings->key, 'mask' => $settings->mask, 'letters' => $settings->letters];
+        return [
+            'key' => $settings->key, 'mask' => $settings->mask, 'letters' => $settings->letters,
+            'letter_count' => $settings->letterCount, 'digit_count' => $settings->digitCount,
+        ];
     }
 }

@@ -1,0 +1,761 @@
+{
+    "format": "serial-feistel-configurable-layout",
+    "vectors": [
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "67134471",
+            "code": "CP 134471"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "67232844",
+            "code": "CP 232844"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "67797881",
+            "code": "CP 797881"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16383",
+            "rank": "201311232",
+            "code": "HT 311232"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16384",
+            "rank": "67109889",
+            "code": "CP 109889"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435454",
+            "rank": "201333758",
+            "code": "HT 333758"
+        },
+        {
+            "key": "8192",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435455",
+            "rank": "201358330",
+            "code": "HT 358330"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "41167678",
+            "code": "BP 167678"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "86277460",
+            "code": "DI 277460"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "213475096",
+            "code": "IF 475096"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16383",
+            "rank": "255217527",
+            "code": "JV 217527"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16384",
+            "rank": "206995074",
+            "code": "HY 995074"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435454",
+            "rank": "185173081",
+            "code": "HD 173081"
+        },
+        {
+            "key": "3693060243",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435455",
+            "rank": "91130019",
+            "code": "DN 130019"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "64125199",
+            "code": "CM 125199"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "27828770",
+            "code": "BB 828770"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "52676672",
+            "code": "CA 676672"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16383",
+            "rank": "30361213",
+            "code": "BE 361213"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "16384",
+            "rank": "45429423",
+            "code": "BT 429423"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435454",
+            "rank": "133451245",
+            "code": "FD 451245"
+        },
+        {
+            "key": "4294967295",
+            "mask": "16383",
+            "letter_count": 2,
+            "digit_count": 6,
+            "id": "268435455",
+            "rank": "72389126",
+            "code": "CU 389126"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "1073844231",
+            "code": "ED 3844231"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "1074237516",
+            "code": "ED 4237516"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "1076500345",
+            "code": "ED 6500345"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65535",
+            "rank": "3221164032",
+            "code": "MK 1164032"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65536",
+            "rank": "1073745921",
+            "code": "ED 3745921"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967294",
+            "rank": "3221254142",
+            "code": "MK 1254142"
+        },
+        {
+            "key": "32768",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967295",
+            "rank": "3221352442",
+            "code": "MK 1352442"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "2469472673",
+            "code": "JM 9472673"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "297167752",
+            "code": "BD 7167752"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "605836012",
+            "code": "CI 5836012"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65535",
+            "rank": "421645208",
+            "code": "BQ 1645208"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65536",
+            "rank": "2690387430",
+            "code": "KJ 0387430"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967294",
+            "rank": "2815448003",
+            "code": "KV 5448003"
+        },
+        {
+            "key": "3693060243",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967295",
+            "rank": "1597228241",
+            "code": "GD 7228241"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "1179387",
+            "code": "AA 1179387"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "268894339",
+            "code": "BA 8894339"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "925994460",
+            "code": "DO 5994460"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65535",
+            "rank": "4294901761",
+            "code": "QN 4901761"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "65536",
+            "rank": "293641843",
+            "code": "BD 3641843"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967294",
+            "rank": "4293852863",
+            "code": "QN 3852863"
+        },
+        {
+            "key": "4294967295",
+            "mask": "65535",
+            "letter_count": 2,
+            "digit_count": 7,
+            "id": "4294967295",
+            "rank": "4294901754",
+            "code": "QN 4901754"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "4295172103",
+            "code": "GJF 172103"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "4295958604",
+            "code": "GJF 958604"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "4300482425",
+            "code": "GJK 482425"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131071",
+            "rank": "12884779008",
+            "code": "TBO 779008"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131072",
+            "rank": "4294975489",
+            "code": "GJE 975489"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869182",
+            "rank": "12884959230",
+            "code": "TBO 959230"
+        },
+        {
+            "key": "65536",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869183",
+            "rank": "12885155834",
+            "code": "TBP 155834"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "15516577222",
+            "code": "WYU 577222"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "8499825761",
+            "code": "MOX 825761"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "6994787919",
+            "code": "KJA 787919"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131071",
+            "rank": "12053739655",
+            "code": "RVP 739655"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131072",
+            "rank": "1790434243",
+            "code": "CQW 434243"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869182",
+            "rank": "14516784624",
+            "code": "VMI 784624"
+        },
+        {
+            "key": "3693060243",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869183",
+            "rank": "12974714473",
+            "code": "TFA 714473"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "1",
+            "rank": "7519712079",
+            "code": "LDF 712079"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "7",
+            "rank": "8074920902",
+            "code": "LYO 920902"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "42",
+            "rank": "15923274050",
+            "code": "XOL 274050"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131071",
+            "rank": "9663508998",
+            "code": "OHR 508998"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "131072",
+            "rank": "16681196593",
+            "code": "YRP 196593"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869182",
+            "rank": "7513165748",
+            "code": "LCZ 165748"
+        },
+        {
+            "key": "4294967295",
+            "mask": "131071",
+            "letter_count": 3,
+            "digit_count": 6,
+            "id": "17179869183",
+            "rank": "16106122750",
+            "code": "XVM 122750"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "17180278791",
+            "code": "COC 0278791"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "17181851724",
+            "code": "COC 1851724"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "17190897529",
+            "code": "COD 0897529"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262143",
+            "rank": "51539361792",
+            "code": "HQF 9361792"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262144",
+            "rank": "17179885569",
+            "code": "COB 9885569"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476734",
+            "rank": "51539722238",
+            "code": "HQF 9722238"
+        },
+        {
+            "key": "131072",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476735",
+            "rank": "51540115450",
+            "code": "HQG 0115450"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "64479984172",
+            "code": "JNZ 9984172"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "38128001515",
+            "code": "FQQ 8001515"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "20433146072",
+            "code": "DAP 3146072"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262143",
+            "rank": "11871207625",
+            "code": "BTR 1207625"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262144",
+            "rank": "57059204674",
+            "code": "ILL 9204674"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476734",
+            "rank": "66823426722",
+            "code": "JXA 3426722"
+        },
+        {
+            "key": "3693060243",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476735",
+            "rank": "33377443849",
+            "code": "EYJ 7443849"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "1",
+            "rank": "42687662636",
+            "code": "GIE 7662636"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "7",
+            "rank": "7285184584",
+            "code": "BCA 5184584"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "42",
+            "rank": "13276138935",
+            "code": "BZB 6138935"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262143",
+            "rank": "60397554819",
+            "code": "IYH 7554819"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "262144",
+            "rank": "15907878221",
+            "code": "CJE 7878221"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476734",
+            "rank": "42675375476",
+            "code": "GID 5375476"
+        },
+        {
+            "key": "4294967295",
+            "mask": "262143",
+            "letter_count": 3,
+            "digit_count": 7,
+            "id": "68719476735",
+            "rank": "68451040378",
+            "code": "KDH 1040378"
+        }
+    ]
+}

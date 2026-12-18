@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0-rc.3
+
+- Document compact-code uniqueness, accepted typing mistakes and wrong-configuration
+  decoding; retain strict canonical parsing and immutable issued-code settings.
+- Expand independent short-URL collision, malformed-input and integer-boundary tests.
+
+- Make configurable Feistel the primary printed-number example; retain the fixed
+  `serial-a3d7` mapping as an explicit optional format.
+- Add optional `letter_count` (2 or 3) and `digit_count` (6 or 7) to Feistel profiles.
+- Reject masks whose entire permutation domain cannot fit the chosen text layout,
+  preserving exact output rather than truncating or reducing it modulo capacity.
+- Preserve existing RC2 default serials, numeric output and frozen format vectors.
+- Add independent layout vectors, exhaustive small-domain collision checks,
+  large-domain samples, key/mask boundaries and strict formatter regressions.
+- Document configuration-scoped uniqueness and explicit migration between layouts.
+
 ## 1.1.0-rc.2
 
 - Restore compact `short-url` codes with explicit alphabet, multiplier and offset,

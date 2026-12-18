@@ -70,7 +70,10 @@ final class ProfileFactory
             return new ShortUrlDriver($options['alphabet'], $options['multiplier'], $options['offset']);
         }
         if ($options['driver'] === 'serial-feistel') {
-            return new FeistelSerialDriver($options['key'], $options['mask'], $options['letters']);
+            return new FeistelSerialDriver(
+                $options['key'], $options['mask'], $options['letters'],
+                $options['letter_count'], $options['digit_count'],
+            );
         }
         if (!isset($settings['prefix'], $settings['tag'])) {
             throw new LogicException('ProfileFactory requires a validated URL profile.');
@@ -103,7 +106,12 @@ final class ProfileFactory
             'dependencies' => $name === 'sqids' ? ['sqids/sqids:~0.5.0', 'ext-mbstring', 'ext-gmp or ext-bcmath'] : [],
         ] + match ($name) {
             'serial-a3d7' => ['format' => 'AAA 9999999', 'embedded_version' => false, 'checksum' => false],
-            'serial-feistel' => ['format' => $options['letters'] ? 'AAA 9999999' : str_repeat('9', strlen((string) $driver->maximumId())), 'embedded_version' => false, 'checksum' => false],
+            'serial-feistel' => [
+                'format' => $options['letters']
+                    ? str_repeat('A', $options['letter_count']) . ' ' . str_repeat('9', $options['digit_count'])
+                    : str_repeat('9', strlen((string) $driver->maximumId())),
+                'embedded_version' => false, 'checksum' => false,
+            ],
             'short-url' => ['embedded_version' => false, 'embedded_profile' => false],
             default => [],
         };

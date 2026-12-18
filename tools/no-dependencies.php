@@ -44,13 +44,19 @@ foreach ([
     ['driver' => 'short-url', 'alphabet' => 'CB1Aqayku37HspzE8olFgmxvjhdDw04962frcnbet5i',
         'multiplier' => 47, 'offset' => 2341],
     ['driver' => 'serial-feistel', 'key' => 0xDC1FA093, 'mask' => 0x3FFFF, 'letters' => true],
+    ['driver' => 'serial-feistel', 'key' => 0xDC1FA093, 'mask' => 0x3FFF, 'letters' => true,
+        'letter_count' => 2, 'digit_count' => 6],
+    ['driver' => 'serial-feistel', 'key' => 0xDC1FA093, 'mask' => 0xFFFF, 'letters' => true,
+        'letter_count' => 2, 'digit_count' => 7],
+    ['driver' => 'serial-feistel', 'key' => 0xDC1FA093, 'mask' => 0x1FFFF, 'letters' => true,
+        'letter_count' => 3, 'digit_count' => 6],
 ] as $index => $definition) {
     $registry = Registry::fromArray(['default' => 'sample', 'profiles' => ['sample' => [
         'current' => 1, 'versions' => [1 => $definition],
     ]]]);
     $profile = $registry->profile();
     $maximum = $registry->describe('sample')['max_id'];
-    if ($profile->encode(42) !== ['E09', 'DAP 3146072'][$index]
+    if ($profile->encode(42) !== ['E09', 'DAP 3146072', 'IF 475096', 'CI 5836012', 'KJA 787919'][$index]
         || $profile->decode($profile->encode($maximum)) !== $maximum) {
         throw new RuntimeException('Dependency-free configurable format failed.');
     }

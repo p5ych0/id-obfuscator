@@ -29,11 +29,32 @@ SSL, serialized objects and UUIDPretender values remain outside scope.
 
 `short-url` and `serial-feistel` accept only fixed version `1`. Their text carries
 no version marker, so the rollout above does not apply. Freeze the alphabet,
-multiplier, offset, key, mask and mode of any issued format. If parameters must
+multiplier, offset, key, mask, mode and printed widths of any issued format. If parameters must
 change, use a separately selected profile/registry and explicit route or workflow
 context. Keep the old context available for old links and printed documents.
 Do not silently regenerate configuration from changed environment values or try
 several decoders until a value happens to pass.
+
+### Changing the printed Feistel layout
+
+RC3 adds `letter_count` (2 or 3) and `digit_count` (6 or 7).
+Omitting them preserves RC2's three-letter/seven-digit output. Adding explicit
+values `3` and `7` to an existing profile does not change its codes; selecting
+other widths, a different mask, key or mode requires a new application context.
+
+For example, a new receipt workflow can use two letters and six digits with mask
+`0x3FFF`, while previously issued documents retain their three-letter/seven-digit
+profile and mask `0x3FFFF`. Choose the decoder from the document edition, endpoint
+or trusted workflow state. One registry permits one Feistel serial profile;
+separate registries can retain the old and new settings. Do not infer parameters
+from a serial or try several readers until one succeeds.
+
+The configured mask's entire binary domain must fit the selected printed layout.
+Do not truncate a code, take its remainder or shorten it after encoding: that
+would destroy the one-to-one mapping. Text capacities and maximum positive IDs
+are distinct; see [the Feistel format contract](docs/FEISTEL-FORMAT.md).
+Uniqueness holds within each immutable configuration, not across different keys
+or profiles. Neither width changes nor keys introduce authentication or a checksum.
 
 ## SemVer
 
