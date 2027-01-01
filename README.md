@@ -1,31 +1,32 @@
-# ID Obfuscator
+# ID Obfuscator for PHP
 
 [![Tests](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml/badge.svg)](https://github.com/p5ych0/id-obfuscator/actions/workflows/tests.yml)
 [![Verified line coverage](https://img.shields.io/badge/verified_line_coverage-92.85%25-brightgreen)](#tests-and-coverage)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> **Warning. Some `short-url` codes look exactly like numeric IDs.** With the settings in this README, `"157"` decodes to order 458. If `/orders/157` used to open order 157, reusing that path for compact codes could open a different order. Keep existing numeric URLs and compact codes on separate paths when both are in use. Preserve case and leading zeros. The route determines the profile because `short-url` carries no type or version marker.
+**Turn integer IDs into short public codes and decode them without a database lookup.** Keep your existing primary and foreign keys.
+
+With the [compact URL](#quick-start) and [printed ticket](#printed-numbers) profiles in this guide, the same ID can take two forms.
+
+```text
+URL code        42  →  E09          →  42
+Printed ticket  42  →  DAP 3146072  →  42
+```
+
+[Quick start](#quick-start) · [Choose a format](#choose-a-format) · [Packagist](https://packagist.org/packages/p5ych0/id-obfuscator) · [Laravel adapter](https://github.com/p5ych0/laravel-id-obfuscator)
 
 ## Installation
 
-[Packagist](https://packagist.org/packages/p5ych0/id-obfuscator) ·
-[Laravel adapter](https://github.com/p5ych0/laravel-id-obfuscator)
-
-Requirements: **PHP 8.3+ on a 64-bit platform**. The standard URL, serial and
-reference codecs need no third-party runtime package or optional extension.
-
-Install from Packagist. The constraint below accepts stable 1.1 and 1.2 releases.
+Requires **64-bit PHP 8.3+**. The standard formats have no third-party runtime dependencies.
 
 ```sh
 composer require p5ych0/id-obfuscator:^1.1
 ```
 
-No custom repository or prerelease stability setting is required. The package
-manifest contains no private repository path or hardcoded release version.
-All formats below are available since 1.1.0. Use 1.2 or later for the additional
-serial diagnostics and typed Sqids matching failures.
-Existing canonical RC1/RC2/RC3 outputs are preserved.
+> **Keep numeric IDs and compact codes on separate routes.** With the example settings, the code `157` decodes to ID `458`. A `short-url` code carries no type or version, so the route selects its profile. Preserve case and leading zeros. Always check access to the decoded record.
+
+All formats shown here are available since 1.1.0. Use 1.2 or later for additional serial diagnostics and typed Sqids matching failures. Existing canonical RC1/RC2/RC3 outputs are preserved.
 
 ## Quick start
 
